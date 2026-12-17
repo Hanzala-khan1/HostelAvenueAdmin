@@ -45,9 +45,9 @@ export function useSeatRequest(hostelId: string, requestId: string) {
   });
 }
 
-function useRequestAction<TVars>(
+function useRequestAction<TVars, TResult>(
   hostelId: string,
-  fn: (vars: TVars) => Promise<unknown>,
+  fn: (vars: TVars) => Promise<TResult>,
   { seats = false }: { seats?: boolean } = {},
 ) {
   const qc = useQueryClient();
@@ -99,8 +99,7 @@ export function useConvertSeatRequest(hostelId: string, requestId: string) {
 export function useLeads(hostelId: string, range: LeadsRange) {
   return useQuery({
     queryKey: seatRequestKeys.leads(hostelId, range),
-    queryFn: ({ signal }) =>
-      api<Leads>(`/hostels/${hostelId}/leads`, { query: { range }, signal }),
+    queryFn: ({ signal }) => api<Leads>(`/hostels/${hostelId}/leads`, { query: { range }, signal }),
   });
 }
 

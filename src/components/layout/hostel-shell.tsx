@@ -12,6 +12,8 @@ import {
   ShieldCheck,
   Users,
   UsersRound,
+  Inbox,
+  TrendingUp,
 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useMemo, type ReactNode } from 'react';
@@ -114,11 +116,15 @@ export function HostelShell({
         ...(can('BILLING_READ')
           ? [{ href: `${base}/billing`, label: tn('billing'), icon: Receipt, primary: true }]
           : []),
+        ...(can('SEAT_REQUESTS_READ')
+          ? [{ href: `${base}/seat-requests`, label: tn('seatRequests'), icon: Inbox }]
+          : []),
       ],
     };
     const manage: NavGroup = {
       label: tn('manage'),
       items: [
+        { href: `${base}/leads`, label: tn('leads'), icon: TrendingUp },
         ...(can('REPORTS_READ')
           ? [{ href: `${base}/reports`, label: tn('reports'), icon: BarChart3 }]
           : []),

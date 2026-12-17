@@ -13,6 +13,7 @@ import reports from './reports.json';
 import staff from './staff.json';
 import subscription from './subscription.json';
 import admin from './admin.json';
+import seatRequests from './seatRequests.json';
 
 const messages = {
   common,
@@ -29,6 +30,7 @@ const messages = {
   staff,
   subscription,
   admin,
+  seatRequests,
 };
 
 export default messages;

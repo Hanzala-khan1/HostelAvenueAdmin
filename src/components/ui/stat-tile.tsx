@@ -47,7 +47,7 @@ export function StatTile({
         </span>
       )}
       <div className="min-w-0">
-        <p className="truncate text-xs text-muted">{label}</p>
+        <p className="line-clamp-2 text-xs text-muted">{label}</p>
         <p className="num mt-0.5 text-xl font-semibold tracking-tight text-fg">{value}</p>
         {hint && <p className="mt-0.5 text-2xs text-muted">{hint}</p>}
       </div>

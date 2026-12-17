@@ -1,0 +1,86 @@
+{
+  "title": "Seat requests",
+  "subtitle": "Students who asked for a seat through Hostel Avenue. Their phone number appears after you accept.",
+  "filters": {
+    "label": "Status",
+    "PENDING": "New",
+    "ACCEPTED": "Accepted",
+    "ALL": "All"
+  },
+  "status": {
+    "PENDING": "New",
+    "ACCEPTED": "Accepted",
+    "REJECTED": "Rejected",
+    "CANCELLED": "Cancelled by student",
+    "EXPIRED": "Expired",
+    "CONVERTED": "Added as resident"
+  },
+  "gender": {
+    "MALE": "Male",
+    "FEMALE": "Female"
+  },
+  "occupation": {
+    "STUDENT": "Student",
+    "JOB": "Working",
+    "OTHER": "Other"
+  },
+  "seat": "Seat <n>{room}-{seat}</n>",
+  "moveIn": "Move-in {date}",
+  "requested": "Requested {time}",
+  "expires": "Expires {time}",
+  "message": "Message",
+  "rejectReasonShown": "Reason: <b>{reason}</b>",
+  "accountDeleted": "Student account deleted",
+  "phoneHidden": "Phone shown after you accept",
+  "unread": "New",
+  "accept": "Accept",
+  "reject": "Reject",
+  "remove": "Remove",
+  "addAsResident": "Add as resident",
+  "call": "Call",
+  "whatsapp": "WhatsApp",
+  "accepted": "Request accepted — you can now call {name}.",
+  "rejected": "Request rejected.",
+  "removed": "Request removed.",
+  "rejectTitle": "Reject {name}'s request?",
+  "rejectBody": "{name} will be told the request for seat {room}-{seat} was not accepted.",
+  "rejectReason": "Reason (optional, shown to the student)",
+  "removeTitle": "Remove this request?",
+  "removeBody": "The request from {name} for seat {room}-{seat} will be removed from your inbox.",
+  "removeBodyAccepted": "The request from {name} for seat {room}-{seat} will be removed and the student told that the hostel closed it (for example, they never came).",
+  "empty": "No seat requests yet",
+  "emptyHint": "When students request a seat on your Hostel Avenue page, they appear here.",
+  "emptyFiltered": "No requests with this status.",
+  "loadMore": "Load more",
+  "convertTitle": "Add {name} as resident",
+  "convertSubtitle": "Seat {room}-{seat} from the accepted request. Add CNIC, emergency contact and consent to finish.",
+  "convertNotAccepted": "Only accepted requests can be added as residents.",
+  "fixedSeat": "Seat from the request",
+  "leads": {
+    "title": "Leads",
+    "subtitle": "How many students found you through Hostel Avenue. Counts only — no student details.",
+    "range": {
+      "7d": "7 days",
+      "30d": "30 days",
+      "90d": "90 days"
+    },
+    "rangeLabel": "Period",
+    "pageViews": "Page views",
+    "contactReveals": "Contact reveals",
+    "callClicks": "Call clicks",
+    "whatsappClicks": "WhatsApp clicks",
+    "seatRequests": "Seat requests",
+    "byDay": "By day",
+    "bySource": "By source",
+    "source": {
+      "FINDER": "Search",
+      "SHARE_LINK": "Shared link",
+      "MAP": "Map",
+      "DIRECT": "Direct"
+    },
+    "sourceCol": "Source",
+    "emptyTitle": "No visits yet in this period",
+    "emptyHint": "Share your hostel link on WhatsApp or Facebook to bring students to your page.",
+    "shareLink": "Get your share link"
+  }
+}

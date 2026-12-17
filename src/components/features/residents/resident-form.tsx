@@ -20,9 +20,11 @@ import { useErrorMessage } from '@/hooks/use-error-message';
 import { useFieldError } from '@/hooks/use-field-error';
 import { useHostel } from '@/hooks/use-hostel';
 import { lookupCnic, useCreateResident, useUploadCnicDoc } from '@/hooks/use-residents';
+import { useConvertSeatRequest } from '@/hooks/use-seat-requests';
 import { useRouter } from '@/i18n/navigation';
-import type { Schema } from '@/lib/api/types';
-import { formatDate, formatMoney, todayIso } from '@/lib/format';
+import type { ApiError } from '@/lib/api/errors';
+import type { HostelSeatRequest, Schema } from '@/lib/api/types';
+import { formatDate, formatMoney, formatPhone, todayIso } from '@/lib/format';
 import { applyFieldErrors } from '@/lib/forms';
 import { cn } from '@/lib/utils/cn';
 import { phoneField } from '@/lib/validation/common';
@@ -99,17 +101,24 @@ const SERVER_FIELDS = [
   'securityDepositAmount',
 ] as const;
 
-/** FR-29 / FR-31 / FR-32 / FR-30: multi-step add-resident form. */
-export function ResidentForm() {
+/**
+ * FR-29 / FR-31 / FR-32 / FR-30: multi-step add-resident form.
+ * With `fromRequest` (FR-101 "Add as resident"): pre-filled from the accepted seat request, the seat
+ * is fixed, and it saves through `POST …/seat-requests/:id/convert`.
+ */
+export function ResidentForm({ fromRequest }: { fromRequest?: HostelSeatRequest } = {}) {
   const t = useTranslations('residents');
   const tc = useTranslations('common');
   const tv = useTranslations('residents.validation');
+  const ts = useTranslations('seatRequests');
   const locale = useLocale();
   const baseFieldError = useFieldError();
   const errorMessage = useErrorMessage();
   const router = useRouter();
   const { hostelId, can } = useHostel();
   const create = useCreateResident(hostelId);
+  const convert = useConvertSeatRequest(hostelId, fromRequest?.id ?? '');
+  const prefill = fromRequest?.residentPrefill ?? null;
   const upload = useUploadCnicDoc(hostelId);
   const preselected = useSearchParams().get('seatId');
 
@@ -122,16 +131,16 @@ export function ResidentForm() {
   const form = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: {
-      fullName: '',
+      fullName: prefill?.fullName ?? '',
       fatherName: '',
       cnic: '',
-      phone: '',
+      phone: prefill ? formatPhone(prefill.phone) : '',
       permanentAddress: '',
       emergencyContactName: '',
       emergencyContactPhone: '',
       emergencyContactRelation: '',
-      seatId: preselected ?? '',
-      checkInDate: todayIso(),
+      seatId: prefill?.seatId ?? preselected ?? '',
+      checkInDate: prefill?.checkInDate ?? todayIso(),
       expectedCheckoutDate: '',
       monthlyRent: '',
       securityDepositAmount: '',
@@ -179,7 +188,8 @@ export function ResidentForm() {
   }
 
   const onSubmit = form.handleSubmit((v) => {
-    const body: Schema<'CreateResidentDto'> = {
+    // Shared by add-resident and convert (FR-101); only a normal create sends the picked seat.
+    const body: Schema<'ConvertSeatRequestDto'> = {
       fullName: v.fullName,
       fatherName: v.fatherName,
       cnic: v.cnic,
@@ -188,7 +198,6 @@ export function ResidentForm() {
       emergencyContactName: v.emergencyContactName,
       emergencyContactPhone: v.emergencyContactPhone,
       emergencyContactRelation: v.emergencyContactRelation || undefined,
-      seatId: v.seatId,
       checkInDate: v.checkInDate,
       expectedCheckoutDate: v.expectedCheckoutDate || undefined,
       monthlyRent: parseAmount(v.monthlyRent),
@@ -199,8 +208,8 @@ export function ResidentForm() {
           : undefined,
       consentConfirmed: v.consentConfirmed,
     };
-    create.mutate(body, {
-      onSuccess: async (resident) => {
+    const handlers = {
+      onSuccess: async (resident: Schema<'ResidentResponseDto'>) => {
         toast.success(t('added', { name: resident.fullName }));
         if (file) {
           try {
@@ -211,14 +220,14 @@ export function ResidentForm() {
         }
         router.replace(`/hostels/${hostelId}/residents/${resident.id}`);
       },
-      onError: (e) => {
+      onError: (e: ApiError) => {
         if (applyFieldErrors(e, form.setError, SERVER_FIELDS)) {
           const first = e.fieldErrors[0]?.path;
           const idx = STEPS.findIndex((s) => s.fields.includes(first as FieldPath<Values>));
           if (idx >= 0) setStep(idx);
           return;
         }
-        if (e.code === 'SEAT_OCCUPIED') {
+        if (e.code === 'SEAT_OCCUPIED' && !fromRequest) {
           form.setValue('seatId', '');
           setSeat(null);
           setStep(2);
@@ -226,7 +235,9 @@ export function ResidentForm() {
         if (e.code === 'CNIC_ALREADY_ACTIVE') setStep(0);
         toast.error(errorMessage(e));
       },
-    });
+    };
+    if (fromRequest) convert.mutate(body, handlers);
+    else create.mutate({ ...body, seatId: v.seatId, checkInDate: v.checkInDate }, handlers);
   });
 
   const stepKey = STEPS[step]!.key;
@@ -373,10 +384,21 @@ export function ResidentForm() {
                     </span>
                   </p>
                 )}
-                {!seat && seatId && (
-                  <p className="mb-3 text-sm text-muted">{t('form.seatPreselected')}</p>
+                {fromRequest ? (
+                  <p className="text-sm text-muted">
+                    {ts('fixedSeat')}:{' '}
+                    <span className="num font-semibold text-fg">
+                      {fromRequest.seat.roomNumber}-{fromRequest.seat.label}
+                    </span>
+                  </p>
+                ) : (
+                  <>
+                    {!seat && seatId && (
+                      <p className="mb-3 text-sm text-muted">{t('form.seatPreselected')}</p>
+                    )}
+                    <SeatPicker hostelId={hostelId} value={seatId || null} onChange={pickSeat} />
+                  </>
                 )}
-                <SeatPicker hostelId={hostelId} value={seatId || null} onChange={pickSeat} />
                 {errors.seatId && (
                   <p role="alert" className="mt-2 text-2xs font-medium text-danger-text">
                     {fieldError(errors.seatId)}
@@ -490,7 +512,7 @@ export function ResidentForm() {
           <ArrowLeft className="rtl:rotate-180" /> {tc('previous')}
         </Button>
         {last ? (
-          <Button type="submit" loading={create.isPending || upload.isPending}>
+          <Button type="submit" loading={create.isPending || convert.isPending || upload.isPending}>
             <Check /> {t('form.save')}
           </Button>
         ) : (

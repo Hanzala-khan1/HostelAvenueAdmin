@@ -39,6 +39,16 @@ export function formatDate(value: string | null | undefined, locale: string): st
   }).format(date);
 }
 
+/** ISO date → `18 Dec` (chart axes). */
+export function formatShortDate(value: string, locale: string): string {
+  const date = value.length === 10 ? new Date(`${value}T00:00:00`) : new Date(value);
+  return new Intl.DateTimeFormat(tag(locale), {
+    day: 'numeric',
+    month: 'short',
+    numberingSystem: 'latn',
+  }).format(date);
+}
+
 export function formatDateTime(value: string | null | undefined, locale: string): string {
   if (!value) return '—';
   return new Intl.DateTimeFormat(tag(locale), {

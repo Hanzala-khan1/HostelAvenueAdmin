@@ -16,10 +16,10 @@ browser (Urdu RTL + English, 360 px + desktop). After each phase: update this fi
 |---|---|---|
 | 0 | Foundation, auth, shell, all feature screens (built) | ✅ |
 | 1 | Verification & stabilisation of the built screens | ✅ |
-| 2 | Luxury re-theme ("Midnight & Champagne") — chosen 2026-12-18 | 🔄 |
-| 3 | Accessibility & performance pass | ⬜ |
-| 4 | PWA manifest + Playwright E2E suite | ⬜ |
-| 5 | Phase-4 API screens (seat requests, leads, stale listing, landmarks, verification, expenses) | ⏸️ API not built (API_GAPS #3) |
+| 2 | Luxury re-theme ("Midnight & Champagne") — chosen 2026-12-18 | ✅ |
+| 3 | Accessibility & performance pass | ✅ |
+| 4 | PWA manifest + Playwright E2E suite | ✅ |
+| 5 | Phase-4 API screens (seat requests, leads, stale listing, landmarks, verification, expenses) | 🔄 5.1–5.3 built, verifying · 5.4–5.6 ⏸️ API not built (API_GAPS #3) |
 
 ---
 
@@ -91,8 +91,8 @@ availability confirm are now in the API; 5.4–5.6 still wait.
 | # | Task | FR | Status |
 |---|---|---|---|
 | 5.1 | Seat-request inbox (accept / reject / delete / add as resident) | FR-101 | 🔄 |
-| 5.2 | Leads page | FR-70 | ⬜ |
-| 5.3 | Stale-listing confirm | FR-28 | ⬜ |
+| 5.2 | Leads page | FR-70 | 🔄 |
+| 5.3 | Stale-listing confirm | FR-28 | 🔄 |
 | 5.4 | Landmark override | FR-13 | ⏸️ |
 | 5.5 | Verification upload + admin queue | FR-77 | ⏸️ |
 | 5.6 | Expenses + profit | FR-45, FR-54 | ⏸️ |
@@ -110,3 +110,4 @@ availability confirm are now in the API; 5.4–5.6 still wait.
 | 2026-12-18 | Phase 2 ✅ | Midnight & Champagne tokens (light + dark), Playfair headings (`.title-serif`, Nastaliq in Urdu), navy sidebar with gold active state, navy auth panel. Screens checked ur/en, 360 px + desktop, light + dark (owner + admin): no overflow, no console errors. |
 | 2026-12-18 | Phase 3 ✅ | Contrast: every token pair passes AA (text ≥ 4.5, ring ≥ 3). Fixes: gold focus ring on navy panels (`[data-navy-panel]`); controlled dialogs/sheets now return focus to the opener (`use-return-focus`). `scripts/keyboard-check.mjs` 9/9. Bundle: heavy libs only via dynamic import; route first-load 245–261 kB (103 kB shared). |
 | 2026-12-18 | Phase 4 ✅ | `app/manifest.ts` + navy/gold icon set (`public/icon.svg`, PNGs via `scripts/make-icons.mjs`), default favicon replaced. `npm run test:e2e` (Playwright, real API, one login per role via setup project): 9 passed, 1 skipped (optional pending-hostel approval). lint + typecheck + build pass. |
+| 2026-12-18 | 5.1–5.3 🔄 | API now has seat requests, leads, availability confirm. Built: inbox (`/seat-requests`, accept / reject / remove, call + WhatsApp after accept), add-as-resident (resident form in request mode → `/convert`), leads page (`/leads`, 7/30/90 d), stale banner on overview, `/h/:id/…` notification links, 2 new notification types. lint + typecheck + build pass. Browser + `e2e/seat-requests.spec.ts` pending (dev server on :3001 needs a clean restart). |
