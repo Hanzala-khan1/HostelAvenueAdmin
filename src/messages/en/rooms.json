@@ -1,0 +1,165 @@
+{
+  "title": "Rooms & seats",
+  "subtitle": "Tap a seat to change its status, see its history or edit it.",
+  "tabs": {
+    "rooms": "Rooms",
+    "rates": "Rent list"
+  },
+  "addRoom": "Add room",
+  "addMany": "Add many rooms",
+  "empty": "No rooms yet",
+  "emptyHint": "Set your rent list first, then add rooms — seats are created automatically.",
+  "status": {
+    "AVAILABLE": "Available",
+    "NEXT_MONTH": "Next month",
+    "OCCUPIED": "Occupied"
+  },
+  "availableFrom": "From {date}",
+  "floorLabel": "Floor {floor}",
+  "room": "Room {number}",
+  "seater": "{count}-seater",
+  "ac": "AC",
+  "attachedBath": "Attached bath",
+  "customRent": "Custom rent",
+  "perSeat": "per seat",
+  "seatsAvailable": "{available} of {total} free",
+  "roomActions": "Actions for room {number}",
+  "actions": {
+    "rent": "Change rent",
+    "photos": "Room photos"
+  },
+  "rent": "Monthly rent",
+  "deposit": "Security deposit",
+  "photosTitle": "Photos of room {number}",
+  "photosHint": "Shown in the room view of your public page.",
+  "deleteRoom": {
+    "title": "Delete room {number}?",
+    "body": "Room {number} and its {seats, plural, one {# seat} other {# seats}} will be deleted. A room with residents cannot be deleted. Past stays stay in the history.",
+    "bill": "Your next bill counts {seats} fewer seats (−{change} / month).",
+    "confirm": "Delete room",
+    "done": "Room deleted"
+  },
+  "deleteSeat": {
+    "title": "Delete seat {label}?",
+    "body": "Seat {label} of room {number} will be deleted and the room becomes a {count}-seater. Past stays stay in the history.",
+    "bill": "Your next bill counts 1 seat less (−{change} / month).",
+    "confirm": "Delete seat",
+    "done": "Seat deleted"
+  },
+  "seat": {
+    "sheetTitle": "Seat {label} · Room {room}",
+    "tabStatus": "Status",
+    "tabHistory": "History",
+    "tabPhotos": "Photos",
+    "withResident": "Has a resident",
+    "quickStatus": "Quick status",
+    "quickStatusHint": "One tap saves. Use this for seats without resident records.",
+    "hasResident": "This seat has a resident. Its status follows the resident: add a leave notice or check out instead.",
+    "openResidents": "Open residents",
+    "nextMonthDate": "Available from",
+    "saveNextMonth": "Save",
+    "edit": "Edit seat",
+    "delete": "Delete seat",
+    "statusSaved": "Seat status updated"
+  },
+  "history": {
+    "empty": "No one has stayed in this seat yet",
+    "stayStatus": {
+      "ACTIVE": "Living here",
+      "NOTICE_GIVEN": "Notice given",
+      "CHECKED_OUT": "Checked out"
+    },
+    "current": "now",
+    "rent": "Rent",
+    "depositRefunded": "Deposit refunded",
+    "due": "Due",
+    "clearanceLabel": "Clearance",
+    "clearance": {
+      "PENDING": "Pending",
+      "CLEARED": "Cleared",
+      "CLEARED_WITH_DUES": "Left with dues"
+    }
+  },
+  "seatCost": {
+    "adding": "Adds {seats, plural, one {# seat} other {# seats}} — from your next bill: +{change} / month.",
+    "removing": "Removes {seats, plural, one {# seat} other {# seats}} — from your next bill: −{change} / month.",
+    "removingNoChange": "Removes {seats, plural, one {# seat} other {# seats}} — your monthly bill does not change (minimum charge).",
+    "newMonthly": "Monthly bill: {current} → {amount}",
+    "minimum": "minimum {min} seats are billed",
+    "prepaid": "During your prepaid package, extra seats get a small separate bill each month.",
+    "overLimit": "Your plan allows {max} seats; this makes {seats}. Upgrade your plan first."
+  },
+  "form": {
+    "titleCreate": "Add room",
+    "titleEdit": "Edit room {number}",
+    "createHint": "Seats A, B, C… are created automatically.",
+    "editHint": "To reduce seats, delete specific empty seats from the seat sheet.",
+    "create": "Add room",
+    "created": "Room added",
+    "saved": "Room saved",
+    "floor": "Floor",
+    "floorHint": "e.g. Ground, 1, 2",
+    "roomNumber": "Room number",
+    "capacity": "Seats in room",
+    "capacityHint": "1 to 12",
+    "capacityEditHint": "You can only increase it here",
+    "hasAc": "AC",
+    "hasAttachedBath": "Attached bath",
+    "rent": "Rent per seat",
+    "deposit": "Deposit per seat",
+    "rentFromList": "From your rent list — change it for this room if needed",
+    "rentNoList": "No rent list for this room type yet",
+    "notes": "Room note for students",
+    "notesHint": "Only for special cases, e.g. \"AC chahiye to Rs 3,000 extra\""
+  },
+  "bulk": {
+    "title": "Add many rooms",
+    "description": "Create a range of rooms with the same type in one go, e.g. 101–110.",
+    "from": "From no.",
+    "to": "To no.",
+    "rangeOrder": "Must be ≥ the first number",
+    "summary": "{rooms, plural, one {# room} other {# rooms}} · {seats, plural, one {# seat} other {# seats}}",
+    "create": "Create {rooms, plural, one {# room} other {# rooms}}",
+    "created": "{rooms, plural, one {# room} other {# rooms}} added",
+    "taken": "These room numbers already exist: {numbers}"
+  },
+  "roomRent": {
+    "title": "Rent of room {number}",
+    "description": "Sets the rent of all {seats} seats of this room (e.g. an AC room).",
+    "applyResidents": "Also change the rent of {count, plural, one {the current resident} other {the # current residents}}",
+    "applyResidentsHint": "Applies to future invoices only.",
+    "saved": "Rent updated"
+  },
+  "seatEdit": {
+    "title": "Edit seat {label} · Room {room}",
+    "label": "Seat label",
+    "applyResident": "Also change the current resident's rent",
+    "applyResidentHint": "Applies to future invoices only.",
+    "saved": "Seat saved"
+  },
+  "rates": {
+    "title": "Rent list",
+    "description": "Rent and deposit per seat for each room type. New rooms get these amounts automatically.",
+    "type": "Room type",
+    "rent": "Rent / seat",
+    "deposit": "Deposit / seat",
+    "seater": "{count}-seater",
+    "usage": "{rooms} rooms · {seats} seats",
+    "addType": "Add type",
+    "chooseType": "Room type…",
+    "removeType": "Remove {count}-seater",
+    "incomplete": "Enter both rent and deposit as whole numbers for every filled row.",
+    "noAutoChange": "Saving the list does not change existing rooms. Use \"Apply\" to update rooms of a type.",
+    "save": "Save rent list",
+    "saved": "Rent list saved",
+    "saveFirst": "Save the list first",
+    "apply": "Apply",
+    "applyTitle": "Update all {count}-seater rooms?",
+    "applyBody": "{rooms, plural, one {# room} other {# rooms}} ({seats, plural, one {# seat} other {# seats}}) of type {count}-seater get {rent} rent and {deposit} deposit per seat. Rooms with a custom rent are skipped unless you include them. Current residents keep their rent unless you choose otherwise.",
+    "includeCustom": "Include rooms with a custom rent",
+    "includeCustomHint": "e.g. AC rooms you priced differently",
+    "applyResidents": "Also change current residents' rent",
+    "applyResidentsHint": "Applies to future invoices only.",
+    "applied": "{rooms} rooms, {seats} seats updated ({residents} residents)"
+  }
+}

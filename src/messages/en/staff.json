@@ -1,0 +1,85 @@
+{
+  "title": "Staff",
+  "description": "Wardens and managers who help run this hostel. Each person only sees what you allow.",
+  "add": "Add staff member",
+  "ownerOnly": "Only the hostel owner can manage staff.",
+  "empty": "No staff yet",
+  "emptyHint": "Add a warden so they can update seats, residents and rent from their own phone.",
+  "columns": {
+    "name": "Name",
+    "phone": "Phone",
+    "role": "Role",
+    "access": "Access",
+    "status": "Status",
+    "lastLogin": "Last login"
+  },
+  "accessCount": "{count, plural, one {# permission} other {# permissions}}",
+  "active": "Active",
+  "inactive": "Deactivated",
+  "never": "Never",
+  "form": {
+    "createTitle": "Add staff member",
+    "editTitle": "Edit access — {name}",
+    "name": "Full name",
+    "phone": "Mobile number",
+    "password": "Temporary password",
+    "passwordHint": "Share it with the warden; they can change it after login. At least 8 characters.",
+    "generate": "Generate",
+    "role": "Role / title",
+    "rolePlaceholder": "e.g. Warden",
+    "presets": "Quick presets",
+    "presetWarden": "Warden",
+    "presetManager": "Manager",
+    "permissions": "What can this person do?",
+    "permissionsRequired": "Choose at least one permission",
+    "create": "Add & share login",
+    "save": "Save access"
+  },
+  "permissions": {
+    "ROOMS_WRITE": "Add & edit rooms and seats",
+    "SEAT_STATUS_WRITE": "Update seat status",
+    "RESIDENTS_READ": "View residents",
+    "RESIDENTS_WRITE": "Add & edit residents, notices, checkout",
+    "CNIC_VIEW": "View full CNIC and CNIC copy",
+    "BILLING_READ": "View invoices and dues",
+    "BILLING_WRITE": "Create invoices, record payments",
+    "EXPENSES_WRITE": "Record expenses",
+    "REPORTS_READ": "View & download reports",
+    "IMPORT": "Import data from Excel",
+    "SEAT_REQUESTS_READ": "View seat requests",
+    "SEAT_REQUESTS_WRITE": "Accept / reject seat requests",
+    "HOSTEL_PROFILE_WRITE": "Edit hostel profile & photos"
+  },
+  "created": {
+    "title": "Staff member added",
+    "body": "Send the login details on WhatsApp. The password is not shown again after you close this window.",
+    "existing": "This phone already had a warden account — they keep their current password.",
+    "shareWhatsapp": "Share on WhatsApp"
+  },
+  "actions": {
+    "edit": "Edit access",
+    "reset": "Reset password",
+    "deactivate": "Deactivate",
+    "activate": "Activate",
+    "remove": "Remove"
+  },
+  "confirm": {
+    "deactivateTitle": "Deactivate {name}?",
+    "deactivateBody": "{name} is logged out and cannot use this hostel's dashboard until you activate them again. Their history is kept.",
+    "removeTitle": "Remove {name}?",
+    "removeBody": "{name} loses access to this hostel immediately and is logged out. Their past actions stay in the records. You can add the same phone again later.",
+    "resetTitle": "Reset password for {name}?",
+    "resetBody": "A new temporary password is created and {name} is logged out everywhere. Share the new password with them on WhatsApp.",
+    "resetConfirm": "Create new password"
+  },
+  "reset": {
+    "title": "New temporary password",
+    "body": "Share this password with {name}. It is shown only once.",
+    "password": "Temporary password"
+  },
+  "saved": "Access updated",
+  "removed": "Staff member removed",
+  "limitTitle": "Staff limit reached",
+  "limitBody": "Your plan allows {max, plural, one {# staff member} other {# staff members}}. Upgrade your plan to add more.",
+  "upgrade": "See plans"
+}

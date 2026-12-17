@@ -1,0 +1,72 @@
+{
+  "title": "رپورٹس",
+  "description": "قبضہ اور آمدنی ایک نظر میں۔ ایکسل میں ڈاؤن لوڈ کریں یا پرنٹ / پی ڈی ایف بنائیں۔",
+  "tabs": {
+    "occupancy": "قبضہ",
+    "income": "آمدنی اور بقایا"
+  },
+  "downloadExcel": "ایکسل ڈاؤن لوڈ",
+  "printPdf": "پرنٹ / پی ڈی ایف",
+  "generatedAt": "تیار کردہ {date}",
+  "truncated": "صرف پہلی قطاریں دکھائی گئی ہیں۔ مکمل فہرست کے لیے ایکسل ڈاؤن لوڈ کریں۔",
+  "occupancy": {
+    "title": "قبضہ رپورٹ",
+    "seats": "کل سیٹیں",
+    "occupied": "بھری ہوئی",
+    "nextMonth": "اگلے ماہ",
+    "available": "خالی",
+    "rate": "قبضہ",
+    "chart": "اسٹیٹس کے لحاظ سے سیٹیں",
+    "listTitle": "سیٹ وار",
+    "room": "کمرہ",
+    "floor": "منزل",
+    "seat": "سیٹ",
+    "status": "اسٹیٹس",
+    "resident": "رہائشی",
+    "rent": "کرایہ",
+    "availableFrom": "خالی ہو گی",
+    "seater": "{count} سیٹر",
+    "empty": "ابھی کوئی سیٹ نہیں"
+  },
+  "seatStatus": {
+    "AVAILABLE": "خالی",
+    "NEXT_MONTH": "اگلے ماہ",
+    "OCCUPIED": "بھری ہوئی"
+  },
+  "income": {
+    "title": "آمدنی اور بقایا رپورٹ",
+    "from": "مہینے سے",
+    "to": "مہینے تک",
+    "apply": "دکھائیں",
+    "invoiced": "انوائس",
+    "collected": "وصول",
+    "pending": "باقی",
+    "chart": "ماہانہ وصولی",
+    "byMonth": "ماہانہ",
+    "month": "مہینہ",
+    "invoices": "انوائس",
+    "byMethod": "طریقے کے لحاظ سے وصولی",
+    "noPayments": "اس مدت میں کوئی ادائیگی نہیں",
+    "defaulters": "بقایا والے رہائشی",
+    "noDefaulters": "کوئی بقایا نہیں",
+    "resident": "رہائشی",
+    "phone": "فون",
+    "seat": "کمرہ / سیٹ",
+    "due": "بقایا",
+    "months": "مہینے",
+    "since": "از",
+    "defaultersTruncated": "صرف سب سے بڑے بقایا دکھائے گئے ہیں۔ مکمل فہرست کے لیے ایکسل ڈاؤن لوڈ کریں۔",
+    "rangeHint": "زیادہ سے زیادہ 24 ماہ۔"
+  },
+  "methods": {
+    "CASH": "نقد",
+    "EASYPAISA": "ایزی پیسہ",
+    "JAZZCASH": "جاز کیش",
+    "BANK_TRANSFER": "بینک ٹرانسفر",
+    "DEPOSIT_ADJUSTMENT": "ڈپازٹ سے"
+  },
+  "print": {
+    "print": "پرنٹ",
+    "back": "رپورٹس پر واپس"
+  }
+}

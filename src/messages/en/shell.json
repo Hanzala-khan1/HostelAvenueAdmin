@@ -1,0 +1,61 @@
+{
+  "notifications": "Notifications",
+  "noNotifications": "You're all caught up",
+  "markAllRead": "Mark all as read",
+  "unreadCount": "{count, plural, =0 {No unread notifications} one {# unread notification} other {# unread notifications}}",
+  "notificationTypes": {
+    "SEAT_REQUEST_RECEIVED": "New seat request",
+    "SEAT_REQUEST_ACCEPTED": "Seat request accepted",
+    "SEAT_REQUEST_REJECTED": "Seat request rejected",
+    "LISTING_STALE": "Please confirm your seat availability",
+    "SUBSCRIPTION_BILL": "New subscription bill",
+    "SUBSCRIPTION_DUE": "Subscription payment due",
+    "SUBSCRIPTION_READ_ONLY": "Dashboard is now read-only",
+    "SUBSCRIPTION_PAID": "Subscription payment received",
+    "HOSTEL_SUBMITTED": "Hostel submitted for approval",
+    "HOSTEL_APPROVED": "Your hostel is approved",
+    "HOSTEL_REJECTED": "Hostel approval rejected",
+    "HOSTEL_REMOVED": "Hostel listing removed",
+    "HOSTEL_VERIFIED": "Hostel verified"
+  },
+  "userMenu": "Account menu",
+  "changePassword": "Change password",
+  "logout": "Log out",
+  "roles": {
+    "OWNER": "Owner",
+    "STAFF": "Warden",
+    "SUPER_ADMIN": "Super admin",
+    "STUDENT": "Student"
+  },
+  "hostelSwitcher": "Switch hostel",
+  "addHostel": "Add hostel",
+  "myHostels": "Your hostels",
+  "viaStaff": "Staff",
+  "hostelStatus": {
+    "DRAFT": "Draft",
+    "PENDING_APPROVAL": "Waiting for approval",
+    "ACTIVE": "Live",
+    "REMOVED": "Removed"
+  },
+  "subscriptionStatus": {
+    "TRIAL": "Free trial",
+    "ACTIVE": "Active",
+    "PAST_DUE": "Payment due",
+    "READ_ONLY": "Read-only",
+    "CANCELLED": "Cancelled"
+  },
+  "readOnlyBanner": "Subscription unpaid — the dashboard is read-only. You can still view and export your data.",
+  "payNow": "Pay now",
+  "pastDueBanner": "Your subscription bill is overdue. The dashboard becomes read-only on {date}.",
+  "trialBanner": "Free trial — {days, plural, one {# day} other {# days}} left.",
+  "supportBanner": "Acting as admin in {hostel} — every action is logged.",
+  "endSupport": "End support mode",
+  "supportNeeded": "Start a support session to open this hostel's dashboard.",
+  "startSupport": "Start support session",
+  "gateTitle": "Your free trial is over",
+  "gateBody": "Choose a plan and pay the first bill to open your dashboard again. Your data is safe — nothing has been deleted.",
+  "gateCta": "Choose a plan",
+  "gateStaff": "The free trial of this hostel is over. Ask the owner to choose a plan and pay.",
+  "admin": "Admin",
+  "adminPanel": "Admin panel"
+}

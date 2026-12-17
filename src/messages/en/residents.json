@@ -1,0 +1,188 @@
+{
+  "title": "Residents",
+  "subtitle": "Everyone living in your hostel, past residents and their dues.",
+  "add": "Add resident",
+  "empty": "No residents yet",
+  "emptyHint": "Add your first resident to a seat — the seat turns occupied automatically.",
+  "searchPlaceholder": "Name, CNIC, phone or room (e.g. 101-A)",
+  "added": "{name} added",
+  "studentAccount": "Hostel Avenue account",
+  "columns": {
+    "name": "Resident",
+    "seat": "Seat",
+    "dates": "Stay",
+    "rent": "Rent",
+    "due": "Due"
+  },
+  "filters": {
+    "CURRENT": "Current residents",
+    "NOTICE": "On notice",
+    "PAST": "Past residents",
+    "dues": "Dues",
+    "anyDues": "Any dues",
+    "hasDues": "Has dues"
+  },
+  "status": {
+    "ACTIVE": "Living",
+    "NOTICE_GIVEN": "Notice given",
+    "CHECKED_OUT": "Checked out"
+  },
+  "seatStatus": {
+    "AVAILABLE": "Available",
+    "NEXT_MONTH": "Next month",
+    "OCCUPIED": "Occupied"
+  },
+  "picker": {
+    "noRooms": "No rooms yet",
+    "noRoomsHint": "Create rooms and seats first (Rooms & seats).",
+    "room": "Room {number}",
+    "seater": "{count}-seater",
+    "floor": "Floor {floor}",
+    "from": "from {date}"
+  },
+  "fields": {
+    "fullName": "Full name",
+    "fatherName": "Father's name",
+    "cnic": "CNIC number",
+    "permanentAddress": "Permanent address",
+    "emergencyContactName": "Emergency contact name",
+    "emergencyContactPhone": "Emergency contact phone",
+    "emergencyContactRelation": "Relation",
+    "relationPlaceholder": "e.g. Father, Brother",
+    "seat": "Seat",
+    "checkInDate": "Check-in date",
+    "expectedCheckoutDate": "Expected checkout",
+    "monthlyRent": "Monthly rent",
+    "securityDeposit": "Security deposit (agreed)",
+    "method": "Payment method",
+    "checkedOut": "Checked out",
+    "billingDay": "Billing day of month",
+    "depositHeld": "Deposit held"
+  },
+  "validation": {
+    "cnic": "Enter the CNIC as #####-#######-#",
+    "seatRequired": "Choose a free seat",
+    "consentRequired": "Confirm the resident's consent to continue",
+    "leaveAfterNotice": "Leave date must be on or after the notice date"
+  },
+  "form": {
+    "title": "Add resident",
+    "subtitle": "The seat turns occupied as soon as you save. Rent and deposit come from the seat; you can change them for this resident.",
+    "steps": "Steps",
+    "step": {
+      "personal": "Personal details",
+      "emergency": "Emergency contact",
+      "stay": "Seat & stay",
+      "documents": "CNIC copy & consent"
+    },
+    "cnicLive": "This CNIC already lives here",
+    "cnicLiveBody": "{name} is living in seat {seat} since {date}. Check out that stay first, or check the CNIC number.",
+    "cnicLiveBlock": "Fix the CNIC to continue.",
+    "selectedSeat": "Selected seat:",
+    "seatPreselected": "A seat was pre-selected — pick it below to confirm.",
+    "fromSeat": "Seat price: {amount}",
+    "depositNow": "Deposit received now",
+    "depositNowHint": "Records the deposit with today's date.",
+    "consent": "The resident agreed to share their data",
+    "consentHint": "Required before saving personal and CNIC data (Privacy Policy).",
+    "save": "Save resident"
+  },
+  "cnicDoc": {
+    "title": "CNIC copy (optional)",
+    "hint": "JPEG, PNG, WebP or PDF up to 5 MB. Stored privately — never public.",
+    "choose": "Choose a file",
+    "uploadFailed": "The resident was saved, but the CNIC copy could not be uploaded. Try again from the resident page.",
+    "uploaded": "CNIC copy uploaded",
+    "missing": "No CNIC copy yet",
+    "view": "View copy",
+    "replace": "Replace copy",
+    "upload": "Upload copy",
+    "saved": "CNIC copy saved"
+  },
+  "cnic": {
+    "title": "CNIC",
+    "private": "Only staff with CNIC permission can see the full number. Every view is logged.",
+    "showFull": "Show full number"
+  },
+  "tabs": {
+    "profile": "Profile",
+    "ledger": "Ledger & deposit"
+  },
+  "sections": {
+    "stay": "Stay",
+    "personal": "Personal & emergency"
+  },
+  "notice": {
+    "title": "Leave notice",
+    "description": "{name} is leaving. The seat shows as \"Next month\" from now.",
+    "save": "Save notice",
+    "saved": "Notice saved",
+    "noticeDate": "Notice date",
+    "leaveDate": "Leave date",
+    "leaveHint": "The seat becomes available after this date.",
+    "action": "Leave notice",
+    "withdraw": "Withdraw notice",
+    "withdrawTitle": "Withdraw the leave notice?",
+    "withdrawBody": "{name} stays in seat {seat}. The seat shows as occupied again and the expected checkout date is cleared.",
+    "withdrawn": "Notice withdrawn",
+    "label": "Leave notice",
+    "summary": "Given {notice}, leaving {leave}"
+  },
+  "transfer": {
+    "title": "Move to another seat",
+    "description": "Choose a free seat for {name} (now in {from}). Rent, invoices and deposit stay with the resident.",
+    "confirm": "{name} moves from {from} to {to}. Rent, invoices and deposit stay the same.",
+    "submit": "Move resident",
+    "done": "Resident moved",
+    "action": "Move to another seat"
+  },
+  "edit": {
+    "title": "Edit resident",
+    "newCnic": "New CNIC number",
+    "newCnicHint": "Current: {masked}. Leave empty to keep it.",
+    "noticeSetsDate": "Set by the leave notice: {date}",
+    "rentHint": "Applies to invoices created after this change. Edit unpaid invoices separately."
+  },
+  "checkout": {
+    "action": "Checkout",
+    "title": "Checkout",
+    "subtitle": "Settle dues and the deposit, then free the seat.",
+    "steps": "Checkout steps",
+    "step": {
+      "date": "Date",
+      "dues": "Dues",
+      "deposit": "Deposit",
+      "confirm": "Confirm"
+    },
+    "done": "{name} checked out",
+    "doneHint": "The seat is now available.",
+    "receipts": "Receipts",
+    "voided": "Voided invoices",
+    "remainingDue": "Remaining dues",
+    "already": "This resident has already checked out.",
+    "dateHint": "The day the resident leaves. A future leave is a notice, not a checkout.",
+    "checkoutDate": "Checkout date",
+    "duesHint": "Record final payments and/or take amounts from the deposit, per invoice.",
+    "totalDue": "Total due",
+    "noDues": "No unpaid invoices.",
+    "voidNote": "Fully unpaid invoices for months after the checkout month will be voided.",
+    "suggestion": "Suggested: take {adjust} from the deposit, refund {refund}. Remaining due: {remaining}.",
+    "needsBilling": "Recording money needs billing permission. You can still check out with pending dues.",
+    "willVoid": "Will be voided",
+    "payNow": "Paid now",
+    "fromDeposit": "From deposit",
+    "depositHint": "Refund what is left of the deposit (optional).",
+    "refundAmount": "Refund amount",
+    "refundHint": "Suggested refund: {amount}",
+    "confirmBody": "{name} checks out of seat {seat} on {date}.",
+    "confirmSeat": "The seat becomes available.",
+    "confirmVoid": "Later unpaid months are voided.",
+    "confirmPayments": "Payments are recorded with receipts.",
+    "confirmAdjust": "Deposit amounts are adjusted against dues.",
+    "confirmRefund": "Deposit refund of {amount} is recorded.",
+    "complete": "Complete checkout",
+    "pendingTitle": "Checkout with pending dues?",
+    "pendingBody": "{name} still owes {amount}. The stay is closed as \"cleared with dues\" and the amount stays in the dues list.",
+    "pendingConfirm": "Checkout with dues"
+  }
+}

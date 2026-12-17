@@ -1,0 +1,147 @@
+{
+  "form": {
+    "name": "Hostel name",
+    "nameHint": "As students know it, e.g. \"Al-Noor Boys Hostel\"",
+    "genderType": "Hostel for",
+    "boys": "Boys",
+    "girls": "Girls",
+    "city": "City",
+    "area": "Area / sector",
+    "selectCity": "Select city",
+    "selectArea": "Select area",
+    "selectCityFirst": "Select a city first",
+    "address": "Full address",
+    "contactPhone": "Contact phone",
+    "contactPhoneHint": "Shown only to logged-in students",
+    "whatsapp": "WhatsApp number",
+    "whatsappHint": "Optional — if different from the phone",
+    "description": "Description",
+    "descriptionHint": "A few lines about your hostel (optional)"
+  },
+  "create": {
+    "title": "Add your hostel",
+    "titleAnother": "Add another hostel",
+    "subtitle": "Start with the basics. You can add the location, photos and rooms next.",
+    "submit": "Create hostel",
+    "trialNote": "Every hostel starts with a 30-day free trial. Billing is per seat, after the trial."
+  },
+  "onboarding": {
+    "title": "Finish setting up your hostel",
+    "subtitle": "Complete the steps, then submit your hostel for approval to appear on Hostel Avenue.",
+    "pendingTitle": "Waiting for approval",
+    "pendingBody": "Our team is reviewing your hostel. You can keep adding rooms and residents meanwhile.",
+    "progress": "{done} of {total} steps done",
+    "stepDone": "Done",
+    "stepTodo": "To do",
+    "steps": {
+      "PROFILE": {
+        "title": "Hostel details",
+        "hint": "Name, area, address and contact phone"
+      },
+      "LOCATION": {
+        "title": "Location pin",
+        "hint": "Drop a pin on the map so students can find you"
+      },
+      "FACILITIES": {
+        "title": "Facilities",
+        "hint": "Wi-Fi, mess, UPS… all included in the rent"
+      },
+      "PHOTOS": {
+        "title": "Photos",
+        "hint": "Add clear photos of rooms and building"
+      },
+      "RENT_LIST": {
+        "title": "Rent list",
+        "hint": "Rent and deposit for each room type"
+      },
+      "ROOMS": {
+        "title": "Rooms & seats",
+        "hint": "Add your rooms — seats are created automatically"
+      }
+    },
+    "missingTitle": "Needed before you can submit",
+    "missing": {
+      "NAME": "Hostel name",
+      "AREA": "Area",
+      "CONTACT_PHONE": "Contact phone",
+      "ROOMS": "At least one room"
+    },
+    "submitHint": "Everything required is ready. Submit your hostel for approval.",
+    "submit": "Submit for approval",
+    "submitConfirmTitle": "Submit for approval?",
+    "submitConfirmBody": "Our team will review your hostel. Once approved, it appears on Hostel Avenue for students. You can still edit everything.",
+    "submittedToast": "Submitted for approval"
+  },
+  "overview": {
+    "title": "Overview",
+    "subtitle": "Seats, occupancy and what needs your attention today.",
+    "countsLabel": "Seat counts",
+    "total": "Total seats",
+    "occupied": "Occupied",
+    "available": "Available",
+    "nextMonth": "Next month",
+    "overdueTitle": "{count, plural, one {# checkout overdue} other {# checkouts overdue}}",
+    "overdueHint": "These residents gave notice and their leave date has passed.",
+    "residentHidden": "Resident",
+    "seatInRoom": "Seat {seat} · Room {room}",
+    "leaveDate": "Left on {date}",
+    "checkout": "Check out",
+    "seatMap": "Seat map",
+    "updatedAt": "Seats updated {time}",
+    "seatMapHint": "Tap a seat to change its status.",
+    "manageRooms": "Manage rooms",
+    "noRooms": "No rooms yet",
+    "noRoomsHint": "Add your rooms; their seats appear here with live status.",
+    "addRooms": "Add rooms",
+    "viewAll": "View all rooms",
+    "roomsTruncated": "Only the first rooms are shown here.",
+    "shareTitle": "Share your hostel",
+    "shareHint": "Post this link on WhatsApp or Facebook — students see live seat availability."
+  },
+  "profile": {
+    "title": "Hostel profile",
+    "subtitle": "What students see on your public hostel page.",
+    "saved": "Profile saved",
+    "tabs": {
+      "details": "Details",
+      "location": "Location",
+      "facilities": "Facilities",
+      "photos": "Photos"
+    }
+  },
+  "location": {
+    "hint": "Tap the map to drop the pin, then drag it to your gate. Or use your phone's location while at the hostel.",
+    "mapLabel": "Hostel location map",
+    "noPin": "No pin yet — tap the map",
+    "useMyLocation": "Use my location",
+    "geoError": "Could not get your location. Allow location access or place the pin by hand.",
+    "save": "Save location",
+    "saved": "Location saved"
+  },
+  "facilities": {
+    "title": "Facilities",
+    "hint": "Select everything you offer. All facilities are included in the rent.",
+    "notes": "Notes for students",
+    "notesHint": "Shown on your public page under the facilities",
+    "notesPlaceholder": "e.g. Khana 3 waqt, Sunday dinner off · Gate 11 baje band",
+    "notesTooLong": "At most {max} characters"
+  },
+  "photos": {
+    "hint": "The first photo is the cover.",
+    "count": "{count} / {max}",
+    "add": "Add photos",
+    "uploading": "Uploading {count}…",
+    "full": "Album is full — delete a photo first",
+    "empty": "No photos yet",
+    "emptyHint": "Bright, clear photos get many more seat requests.",
+    "photoAlt": "Photo {n}",
+    "cover": "Cover",
+    "makeCover": "Make cover photo",
+    "moveEarlier": "Move earlier",
+    "moveLater": "Move later",
+    "deleteTitle": "Delete this photo?",
+    "deleteBody": "The photo is removed from your album and your public page.",
+    "deleteCoverBody": "This is your cover photo. It is removed from your album and public page, and the next photo becomes the cover.",
+    "deleted": "Photo deleted"
+  }
+}

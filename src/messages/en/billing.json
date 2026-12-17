@@ -1,0 +1,143 @@
+{
+  "title": "Billing",
+  "subtitle": "Rent invoices, payments, dues and security deposits.",
+  "overdue": "Overdue",
+  "allStatuses": "All statuses",
+  "unknownResident": "Resident record not available",
+  "tabs": {
+    "invoices": "Invoices",
+    "dues": "Dues",
+    "deposits": "Deposits"
+  },
+  "invoiceStatus": {
+    "UNPAID": "Unpaid",
+    "PARTIAL": "Partly paid",
+    "PAID": "Paid",
+    "VOID": "Void"
+  },
+  "methods": {
+    "CASH": "Cash",
+    "EASYPAISA": "Easypaisa",
+    "JAZZCASH": "JazzCash",
+    "BANK_TRANSFER": "Bank transfer",
+    "DEPOSIT_ADJUSTMENT": "From deposit"
+  },
+  "payment": {
+    "action": "Receive payment",
+    "title": "Receive payment",
+    "recorded": "Payment recorded",
+    "save": "Record payment",
+    "max": "At most {amount} can be received here.",
+    "oldestFirst": "The amount is applied to the oldest unpaid months first.",
+    "due": "Due: {amount}",
+    "method": "Method",
+    "reference": "Reference",
+    "referenceHint": "Transaction ID or note (optional)",
+    "paidAt": "Payment date"
+  },
+  "receipt": {
+    "print": "Print receipt",
+    "number": "Receipt no.",
+    "whatsapp": "Share on WhatsApp",
+    "voidStamp": "VOID",
+    "title": "Receipt",
+    "voided": "Voided on {date}",
+    "receivedFrom": "Received from",
+    "invoice": "Invoice",
+    "paid": "Paid",
+    "total": "Total received",
+    "balanceAfter": "Balance after this payment",
+    "receivedBy": "Received by"
+  },
+  "deposit": {
+    "COLLECTED": {
+      "title": "Collect deposit",
+      "description": "Record deposit money received from {name}. Held now: {held}.",
+      "save": "Record deposit"
+    },
+    "REFUNDED": {
+      "title": "Refund deposit",
+      "description": "Record deposit money returned to {name}. Held now: {held}. You cannot refund more than is held.",
+      "save": "Record refund"
+    },
+    "saved": "Saved. Deposit held: {held}",
+    "title": "Security deposit",
+    "none": "No deposit transactions.",
+    "type": {
+      "COLLECTED": "Collected",
+      "REFUNDED": "Refunded",
+      "ADJUSTED_AGAINST_DUES": "Adjusted against dues"
+    },
+    "seat": "Seat",
+    "held": "Held",
+    "totalHeld": "Total deposits held",
+    "empty": "No deposits held"
+  },
+  "voidPayment": {
+    "title": "Void this receipt?",
+    "description": "Receipt {receipt} and every payment on it will be voided. The invoices it paid become unpaid again. This cannot be undone.",
+    "confirm": "Void receipt",
+    "done": "Receipt voided",
+    "action": "Void receipt"
+  },
+  "ledger": {
+    "entry": "Entry",
+    "kind": {
+      "INVOICE": "Invoice",
+      "PAYMENT": "Payment"
+    },
+    "balance": "Balance",
+    "title": "Ledger",
+    "truncated": "Only the latest entries are shown.",
+    "noActions": "No actions",
+    "empty": "No invoices or payments yet."
+  },
+  "invoice": {
+    "balance": "Balance",
+    "title": "Invoice",
+    "amount": "Invoice amount",
+    "amountHint": "Change it for this resident only, e.g. AC extra or a discount. Add a note.",
+    "amountLocked": "The amount cannot change after a payment.",
+    "notesHint": "Shown on the invoice, e.g. \"AC extra Rs 3,000\".",
+    "total": "Total",
+    "paid": "Paid",
+    "dueDate": "Due date",
+    "resident": "Resident",
+    "voidedAt": "Voided on",
+    "void": "Void invoice",
+    "voidTitle": "Void this invoice?",
+    "voidBody": "Invoice {number} for {name} ({month}) will be voided and removed from dues. The month is not billed again automatically — you can create it by hand.",
+    "voided": "Invoice voided",
+    "create": "Create invoice",
+    "createHint": "Invoices are created automatically every month. Use this for a missed or extra month.",
+    "created": "Invoice {number} created",
+    "searchResident": "Search resident",
+    "month": "Month",
+    "amountDefault": "Empty = the resident's monthly rent",
+    "dueDefault": "Empty = the hostel's usual due date",
+    "empty": "No invoices yet",
+    "emptyHint": "Monthly invoices appear here automatically on each resident's billing day."
+  },
+  "dues": {
+    "oldest": "Unpaid since",
+    "since": "Since {month}",
+    "months": "{count, plural, one {# month} other {# months}}",
+    "overdue": "Overdue",
+    "due": "Due",
+    "totalDue": "Total dues",
+    "totalOverdue": "Overdue",
+    "residents": "Residents",
+    "hint": "Largest balances first. Tap a resident to see the ledger.",
+    "remindAll": "Remind {count} on WhatsApp",
+    "remind": "Remind on WhatsApp",
+    "empty": "No pending dues",
+    "remindersTitle": "WhatsApp reminders",
+    "remindersHint": "Tap each button to open WhatsApp with the message ready, then press Send.",
+    "opened": "Opened",
+    "openWhatsapp": "Open WhatsApp",
+    "skipped": {
+      "NO_DUES": "Skipped: no dues anymore",
+      "NOT_FOUND": "Skipped: resident not found"
+    }
+  }
+}

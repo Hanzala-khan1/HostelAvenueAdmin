@@ -1,0 +1,72 @@
+{
+  "title": "Reports",
+  "description": "Occupancy and income at a glance. Download as Excel or print / save as PDF.",
+  "tabs": {
+    "occupancy": "Occupancy",
+    "income": "Income & dues"
+  },
+  "downloadExcel": "Download Excel",
+  "printPdf": "Print / PDF",
+  "generatedAt": "Generated {date}",
+  "truncated": "Only the first rows are shown. Download Excel for the full list.",
+  "occupancy": {
+    "title": "Occupancy report",
+    "seats": "Total seats",
+    "occupied": "Occupied",
+    "nextMonth": "Next month",
+    "available": "Available",
+    "rate": "Occupancy",
+    "chart": "Seats by status",
+    "listTitle": "Seat by seat",
+    "room": "Room",
+    "floor": "Floor",
+    "seat": "Seat",
+    "status": "Status",
+    "resident": "Resident",
+    "rent": "Rent",
+    "availableFrom": "Available from",
+    "seater": "{count}-seater",
+    "empty": "No seats yet"
+  },
+  "seatStatus": {
+    "AVAILABLE": "Available",
+    "NEXT_MONTH": "Next month",
+    "OCCUPIED": "Occupied"
+  },
+  "income": {
+    "title": "Income & dues report",
+    "from": "From month",
+    "to": "To month",
+    "apply": "Show",
+    "invoiced": "Invoiced",
+    "collected": "Collected",
+    "pending": "Pending",
+    "chart": "Collected per month",
+    "byMonth": "By month",
+    "month": "Month",
+    "invoices": "Invoices",
+    "byMethod": "Collected by method",
+    "noPayments": "No payments in this period",
+    "defaulters": "Residents with dues",
+    "noDefaulters": "No pending dues",
+    "resident": "Resident",
+    "phone": "Phone",
+    "seat": "Room / seat",
+    "due": "Due",
+    "months": "Months",
+    "since": "Since",
+    "defaultersTruncated": "Only the largest dues are shown. Download Excel for the full list.",
+    "rangeHint": "Up to 24 months."
+  },
+  "methods": {
+    "CASH": "Cash",
+    "EASYPAISA": "Easypaisa",
+    "JAZZCASH": "JazzCash",
+    "BANK_TRANSFER": "Bank transfer",
+    "DEPOSIT_ADJUSTMENT": "From deposit"
+  },
+  "print": {
+    "print": "Print",
+    "back": "Back to reports"
+  }
+}

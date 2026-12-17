@@ -1,0 +1,345 @@
+@import 'tailwindcss';
+
+/*
+ * Hostel Avenue dashboard design system — "Midnight & Champagne" (luxury hospitality).
+ * Midnight navy #101C2C, warm ivory #F8F6F0, champagne gold #C6A56B (accent only, used sparingly),
+ * soft beige #E9E1D4, charcoal #242424. Playfair Display headings, Inter body, Nastaliq for Urdu.
+ * Components use only these tokens (bg-surface, text-muted, bg-primary, …), never raw hex.
+ * Dark mode: system preference, or forced with <html data-theme="dark|light">.
+ */
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  --primary: #101c2c;
+  --primary-hover: #1b2b42;
+  --primary-soft: #efe9dd;
+  --primary-fg: #f8f6f0;
+  --primary-text: #101c2c;
+  --accent: #c6a56b;
+  --accent-soft: #f5eddf;
+  --accent-text: #7a5c26;
+
+  --bg: #f8f6f0;
+  --surface: #ffffff;
+  --surface-2: #f3efe7;
+  --border: #e9e1d4;
+  --border-strong: #d8ccb8;
+  --fg: #242424;
+  --heading: #101c2c;
+  --muted: #6b6457;
+
+  --success: #2f7d57;
+  --success-soft: #e6f1ea;
+  --success-text: #23633f;
+  --warning: #b7791f;
+  --warning-soft: #f8eedc;
+  --warning-text: #8a5a12;
+  --danger: #b4374a;
+  --danger-soft: #f8e5e7;
+  --danger-text: #962b3c;
+  --neutral: #9a9384;
+  --neutral-soft: #f1ede6;
+  --neutral-text: #5c574d;
+
+  /* Navy ring in light mode: gold on ivory is ~2:1, below the 3:1 non-text contrast minimum. */
+  --ring: #101c2c;
+  --overlay: rgb(16 28 44 / 0.5);
+  --shadow-color: 16 28 44;
+
+  /* Sidebar and brand panels are always midnight navy, in both themes. */
+  --sidebar-bg: #101c2c;
+  --sidebar-fg: #f1ece2;
+  --sidebar-muted: #a2abba;
+  --sidebar-hover: rgb(255 255 255 / 0.06);
+  --sidebar-active-bg: rgb(198 165 107 / 0.14);
+  --sidebar-active-fg: #dcc394;
+  --sidebar-border: rgb(255 255 255 / 0.08);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --primary: #c6a56b;
+    --primary-hover: #d4b781;
+    --primary-soft: #2a2416;
+    --primary-fg: #101c2c;
+    --primary-text: #dcc394;
+    --accent-soft: #2a2416;
+    --accent-text: #dcc394;
+    --bg: #0b131f;
+    --surface: #101c2c;
+    --surface-2: #172538;
+    --border: #22324a;
+    --border-strong: #2f4260;
+    --fg: #f1ede4;
+    --heading: #f8f6f0;
+    --muted: #a3abb8;
+    --success-soft: #12291f;
+    --success-text: #7bc8a0;
+    --warning-soft: #2e2212;
+    --warning-text: #e2b66a;
+    --danger-soft: #301419;
+    --danger-text: #f08a9a;
+    --neutral-soft: #1c2a3f;
+    --neutral-text: #c9cfd8;
+    --ring: #c6a56b;
+    --overlay: rgb(3 7 13 / 0.72);
+    --shadow-color: 0 0 0;
+    --sidebar-bg: #0a111c;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --primary: #c6a56b;
+  --primary-hover: #d4b781;
+  --primary-soft: #2a2416;
+  --primary-fg: #101c2c;
+  --primary-text: #dcc394;
+  --accent-soft: #2a2416;
+  --accent-text: #dcc394;
+  --bg: #0b131f;
+  --surface: #101c2c;
+  --surface-2: #172538;
+  --border: #22324a;
+  --border-strong: #2f4260;
+  --fg: #f1ede4;
+  --heading: #f8f6f0;
+  --muted: #a3abb8;
+  --success-soft: #12291f;
+  --success-text: #7bc8a0;
+  --warning-soft: #2e2212;
+  --warning-text: #e2b66a;
+  --danger-soft: #301419;
+  --danger-text: #f08a9a;
+  --neutral-soft: #1c2a3f;
+  --neutral-text: #c9cfd8;
+  --ring: #c6a56b;
+  --overlay: rgb(3 7 13 / 0.72);
+  --shadow-color: 0 0 0;
+  --sidebar-bg: #0a111c;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary-text: var(--primary-text);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-heading: var(--heading);
+
+  --color-sidebar: var(--sidebar-bg);
+  --color-sidebar-fg: var(--sidebar-fg);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-active: var(--sidebar-active-bg);
+  --color-sidebar-active-fg: var(--sidebar-active-fg);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-text: var(--success-text);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-text: var(--warning-text);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-text: var(--danger-text);
+  --color-neutral: var(--neutral);
+  --color-neutral-soft: var(--neutral-soft);
+  --color-neutral-text: var(--neutral-text);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Inter first: it has no Arabic glyphs, so Urdu falls through to Nastaliq while Latin words,
+     numbers and names inside Urdu text stay in Inter (Inter has no fallback face, see layout). */
+  --font-urdu: var(--font-inter), var(--font-nastaliq), serif;
+  --font-num: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, 'Times New Roman', serif;
+
+  --radius-card: 12px;
+  --radius-control: 10px;
+
+  --shadow-soft:
+    0 1px 2px rgb(var(--shadow-color) / 0.04), 0 1px 3px rgb(var(--shadow-color) / 0.06);
+  --shadow-pop:
+    0 4px 6px -1px rgb(var(--shadow-color) / 0.08), 0 12px 24px -6px rgb(var(--shadow-color) / 0.16);
+
+  /* Type scale (px): 12 / 13 / 14 / 16 / 18 / 22 / 28 */
+  --text-2xs: 0.75rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+
+  --animate-fade-in: fade-in 180ms ease-out;
+  --animate-slide-up: slide-up 200ms ease-out;
+}
+
+/* Line heights are real variables (not inlined) so Urdu can raise them below. */
+@theme {
+  --text-2xs--line-height: 1.5;
+  --text-xs--line-height: 1.5;
+  --text-sm--line-height: 1.45;
+  --text-base--line-height: 1.5;
+  --text-lg--line-height: 1.45;
+  --text-xl--line-height: 1.35;
+  --text-2xl--line-height: 1.3;
+}
+
+/* Nastaliq has tall ascenders and deep descenders: give every size room so nothing is clipped. */
+html[lang='ur'] {
+  --text-2xs--line-height: 1.95;
+  --text-xs--line-height: 2;
+  --text-sm--line-height: 2;
+  --text-base--line-height: 2;
+  --text-lg--line-height: 1.95;
+  --text-xl--line-height: 1.9;
+  --text-2xl--line-height: 1.85;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  /* Urdu: Nastaliq needs generous line-height. */
+  html[lang='ur'] body {
+    font-family: var(--font-urdu);
+    line-height: 1.9;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgb(198 165 107 / 0.3);
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+
+  /* Date / month pickers are numeric: keep them LTR in Urdu too. */
+  input[type='date'],
+  input[type='month'],
+  input[type='time'],
+  input[type='datetime-local'] {
+    direction: ltr;
+    font-family: var(--font-num);
+    text-align: start;
+  }
+}
+
+@layer utilities {
+  /* Numbers, money, phones, CNIC: always Inter, left-to-right, tabular. */
+  .num {
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    unicode-bidi: isolate;
+    line-height: 1.4;
+  }
+
+  /* Editorial serif for headings (English). Urdu headings stay Nastaliq. */
+  .title-serif {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  html[lang='ur'] .title-serif {
+    font-family: var(--font-urdu);
+    letter-spacing: 0;
+  }
+
+  /* Navy panels (sidebar, auth brand panel): the navy light-mode ring would vanish, use gold. */
+  [data-navy-panel] {
+    --ring: var(--accent);
+  }
+
+  /* A thin champagne rule: the one quiet gold accent on headers and brand panels. */
+  .gold-rule {
+    display: block;
+    height: 1px;
+    width: 2.5rem;
+    background: var(--accent);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+}

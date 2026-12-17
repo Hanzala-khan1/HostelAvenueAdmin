@@ -1,0 +1,61 @@
+{
+  "notifications": "اطلاعات",
+  "noNotifications": "کوئی نئی اطلاع نہیں",
+  "markAllRead": "سب پڑھ لی گئیں",
+  "unreadCount": "{count, plural, =0 {کوئی نئی اطلاع نہیں} other {# نئی اطلاعات}}",
+  "notificationTypes": {
+    "SEAT_REQUEST_RECEIVED": "سیٹ کی نئی درخواست",
+    "SEAT_REQUEST_ACCEPTED": "سیٹ کی درخواست منظور",
+    "SEAT_REQUEST_REJECTED": "سیٹ کی درخواست مسترد",
+    "LISTING_STALE": "سیٹوں کی دستیابی کی تصدیق کریں",
+    "SUBSCRIPTION_BILL": "سبسکرپشن کا نیا بل",
+    "SUBSCRIPTION_DUE": "سبسکرپشن کی ادائیگی واجب",
+    "SUBSCRIPTION_READ_ONLY": "ڈیش بورڈ اب صرف دیکھنے کے لیے ہے",
+    "SUBSCRIPTION_PAID": "سبسکرپشن کی ادائیگی موصول",
+    "HOSTEL_SUBMITTED": "ہاسٹل منظوری کے لیے جمع",
+    "HOSTEL_APPROVED": "آپ کا ہاسٹل منظور ہو گیا",
+    "HOSTEL_REJECTED": "ہاسٹل کی منظوری مسترد",
+    "HOSTEL_REMOVED": "ہاسٹل لسٹنگ ہٹا دی گئی",
+    "HOSTEL_VERIFIED": "ہاسٹل کی تصدیق ہو گئی"
+  },
+  "userMenu": "اکاؤنٹ مینو",
+  "changePassword": "پاس ورڈ تبدیل کریں",
+  "logout": "لاگ آؤٹ",
+  "roles": {
+    "OWNER": "مالک",
+    "STAFF": "وارڈن",
+    "SUPER_ADMIN": "سپر ایڈمن",
+    "STUDENT": "طالب علم"
+  },
+  "hostelSwitcher": "ہاسٹل تبدیل کریں",
+  "addHostel": "ہاسٹل شامل کریں",
+  "myHostels": "آپ کے ہاسٹلز",
+  "viaStaff": "عملہ",
+  "hostelStatus": {
+    "DRAFT": "ڈرافٹ",
+    "PENDING_APPROVAL": "منظوری کا انتظار",
+    "ACTIVE": "لائیو",
+    "REMOVED": "ہٹا دیا گیا"
+  },
+  "subscriptionStatus": {
+    "TRIAL": "مفت ٹرائل",
+    "ACTIVE": "فعال",
+    "PAST_DUE": "ادائیگی واجب",
+    "READ_ONLY": "صرف دیکھنے کے لیے",
+    "CANCELLED": "منسوخ"
+  },
+  "readOnlyBanner": "سبسکرپشن ادا نہیں ہوئی — ڈیش بورڈ صرف دیکھنے کے لیے ہے۔ آپ اپنا ڈیٹا دیکھ اور ڈاؤن لوڈ کر سکتے ہیں۔",
+  "payNow": "ابھی ادا کریں",
+  "pastDueBanner": "سبسکرپشن بل کی ادائیگی باقی ہے۔ {date} سے ڈیش بورڈ صرف دیکھنے کے لیے ہو جائے گا۔",
+  "trialBanner": "مفت ٹرائل — {days} دن باقی۔",
+  "supportBanner": "آپ {hostel} میں ایڈمن کے طور پر کام کر رہے ہیں — ہر عمل ریکارڈ ہوتا ہے۔",
+  "endSupport": "سپورٹ موڈ ختم کریں",
+  "supportNeeded": "اس ہاسٹل کا ڈیش بورڈ کھولنے کے لیے سپورٹ سیشن شروع کریں۔",
+  "startSupport": "سپورٹ سیشن شروع کریں",
+  "gateTitle": "آپ کا مفت ٹرائل ختم ہو گیا",
+  "gateBody": "ڈیش بورڈ دوبارہ کھولنے کے لیے پلان منتخب کر کے پہلا بل ادا کریں۔ آپ کا ڈیٹا محفوظ ہے — کچھ حذف نہیں ہوا۔",
+  "gateCta": "پلان منتخب کریں",
+  "gateStaff": "اس ہاسٹل کا مفت ٹرائل ختم ہو گیا۔ مالک سے کہیں کہ پلان منتخب کر کے ادائیگی کریں۔",
+  "admin": "ایڈمن",
+  "adminPanel": "ایڈمن پینل"
+}

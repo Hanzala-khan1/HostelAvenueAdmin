@@ -1,0 +1,60 @@
+{
+  "title": "Import data",
+  "description": "Bring your existing rooms and residents from Excel or CSV. You see every row before anything is saved.",
+  "noAccess": "You do not have permission to import data.",
+  "steps": {
+    "type": "What do you want to import?",
+    "file": "Upload your file",
+    "preview": "Check and import"
+  },
+  "types": {
+    "ROOMS_SEATS": "Rooms & seats",
+    "RESIDENTS": "Residents"
+  },
+  "typeHints": {
+    "ROOMS_SEATS": "Floor, room number, capacity, AC, attached bath, rent, deposit",
+    "RESIDENTS": "Name, father's name, CNIC, phone, address, emergency contact, room, seat, check-in date, rent, deposit"
+  },
+  "template": "Download template",
+  "templateHint": "Fill the template (columns with * are required), then upload it.",
+  "residentsNeedRooms": "Import rooms first — residents are placed on existing seats.",
+  "choose": "Choose file",
+  "fileHint": "Excel (.xlsx, .xls) or CSV · up to 2,000 rows",
+  "changeFile": "Change file",
+  "localPreview": "File preview",
+  "localRows": "{count, plural, one {# row} other {# rows}} found in “{sheet}”",
+  "localPreviewHint": "First rows of your file. The server checks every row in the next step.",
+  "readError": "This file could not be read. Save it as .xlsx or .csv and try again.",
+  "upload": "Upload & check",
+  "summary": {
+    "total": "Rows",
+    "valid": "Ready to import",
+    "errors": "With errors"
+  },
+  "fileErrors": "Problems with the whole file",
+  "errorsTitle": "Rows with errors",
+  "errorsHint": "These rows will be skipped. Fix them in your file and upload again, or import only the valid rows.",
+  "row": "Row",
+  "field": "Column",
+  "message": "Problem",
+  "validTitle": "Valid rows (preview)",
+  "consent": "I confirm these residents agreed to their personal and CNIC data being recorded.",
+  "commit": "Import {count, plural, one {# valid row} other {# valid rows}}",
+  "noValid": "No valid rows to import. Fix the file and upload it again.",
+  "startOver": "Start over",
+  "cancelImport": "Cancel import",
+  "confirmCancelTitle": "Cancel this import?",
+  "confirmCancelBody": "Nothing from “{file}” will be saved. You can upload a file again any time.",
+  "confirmCommitTitle": "Import {count, plural, one {# row} other {# rows}}?",
+  "confirmCommitBody": "All {count} valid rows are saved together. Rows with errors are skipped.",
+  "stale": "Your data changed since the preview (for example a seat was filled). The preview has been refreshed — please check it again.",
+  "done": {
+    "title": "Import complete",
+    "rooms": "{count, plural, one {# room} other {# rooms}}",
+    "seats": "{count, plural, one {# seat} other {# seats}}",
+    "residents": "{count, plural, one {# resident} other {# residents}}",
+    "another": "Import another file"
+  },
+  "statusCancelled": "This import was cancelled.",
+  "statusCommitted": "This import was already completed."
+}

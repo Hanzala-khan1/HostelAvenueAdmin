@@ -1,0 +1,176 @@
+// Aliases over the GENERATED OpenAPI types (schema.d.ts, `npm run api:types`).
+// Never hand-write API types here: only alias `components['schemas'][…]` and derive from them.
+import type { components, operations, paths } from './schema';
+
+export type { components, operations, paths };
+
+type S = components['schemas'];
+
+/** Any schema of the spec by name, e.g. `Schema<'RoomResponseDto'>`. */
+export type Schema<K extends keyof S> = S[K];
+
+export type AcceptTerms = S['AcceptTermsDto'];
+export type AddNotice = S['AddNoticeDto'];
+export type AdminHostelDetail = S['AdminHostelDetailDto'];
+export type AdminHostelPage = S['AdminHostelPageDto'];
+export type AdminOwnerPage = S['AdminOwnerPageDto'];
+export type AdminPackage = S['AdminPackageDto'];
+export type AdminPackageList = S['AdminPackageListDto'];
+export type AdminPlan = S['AdminPlanDto'];
+export type AdminPlanList = S['AdminPlanListDto'];
+export type AdminReason = S['AdminReasonDto'];
+export type AdminSubscription = S['AdminSubscriptionDto'];
+export type AdminSubscriptionPage = S['AdminSubscriptionPageDto'];
+export type AdminUser = S['AdminUserDto'];
+export type AdminUserPage = S['AdminUserPageDto'];
+export type ApiError = S['ApiErrorDto'];
+export type ApplyRoomRate = S['ApplyRoomRateDto'];
+export type ApplyRoomRateResult = S['ApplyRoomRateResultDto'];
+export type AreaPage = S['AreaPageDto'];
+export type AreaResponse = S['AreaResponseDto'];
+export type AttachCnicDoc = S['AttachCnicDocDto'];
+export type BulkCreateRooms = S['BulkCreateRoomsDto'];
+export type ChangePassword = S['ChangePasswordDto'];
+export type Checkout = S['CheckoutDto'];
+export type CheckoutResponse = S['CheckoutResponseDto'];
+export type CheckoutSummary = S['CheckoutSummaryDto'];
+export type CityPage = S['CityPageDto'];
+export type CityResponse = S['CityResponseDto'];
+export type CnicDocViewUrl = S['CnicDocViewUrlDto'];
+export type CnicLookupResponse = S['CnicLookupResponseDto'];
+export type CommitImport = S['CommitImportDto'];
+export type CreateArea = S['CreateAreaDto'];
+export type CreateCity = S['CreateCityDto'];
+export type CreateFacility = S['CreateFacilityDto'];
+export type CreateHostel = S['CreateHostelDto'];
+export type CreateImport = S['CreateImportDto'];
+export type CreateInvoice = S['CreateInvoiceDto'];
+export type CreateLandmark = S['CreateLandmarkDto'];
+export type CreateOwner = S['CreateOwnerDto'];
+export type CreatePackage = S['CreatePackageDto'];
+export type CreatePackageInvoice = S['CreatePackageInvoiceDto'];
+export type CreatePhoto = S['CreatePhotoDto'];
+export type CreatePlan = S['CreatePlanDto'];
+export type CreateResident = S['CreateResidentDto'];
+export type CreateRoom = S['CreateRoomDto'];
+export type CreateStaff = S['CreateStaffDto'];
+export type CreatedOwner = S['CreatedOwnerDto'];
+export type DeleteAccount = S['DeleteAccountDto'];
+export type DepositEntry = S['DepositEntryDto'];
+export type DepositEntryResponse = S['DepositEntryResponseDto'];
+export type DepositsHeld = S['DepositsHeldDto'];
+export type DuesReminders = S['DuesRemindersDto'];
+export type DuesRemindersResponse = S['DuesRemindersResponseDto'];
+export type DuesResponse = S['DuesResponseDto'];
+export type FacilityPage = S['FacilityPageDto'];
+export type FacilityResponse = S['FacilityResponseDto'];
+export type FinderPage = S['FinderPageDto'];
+export type ForgotPassword = S['ForgotPasswordDto'];
+export type FullCnic = S['FullCnicDto'];
+export type HealthResponse = S['HealthResponseDto'];
+export type HostelFacilityList = S['HostelFacilityListDto'];
+export type HostelResponse = S['HostelResponseDto'];
+export type ImportCommitResult = S['ImportCommitResultDto'];
+export type ImportJob = S['ImportJobDto'];
+export type IncomeReport = S['IncomeReportDto'];
+export type InvoicePage = S['InvoicePageDto'];
+export type InvoiceResponse = S['InvoiceResponseDto'];
+export type Kpis = S['KpisDto'];
+export type LandmarkPage = S['LandmarkPageDto'];
+export type LandmarkResponse = S['LandmarkResponseDto'];
+export type LedgerResponse = S['LedgerResponseDto'];
+export type Login = S['LoginDto'];
+export type MeResponse = S['MeResponseDto'];
+export type NotificationPage = S['NotificationPageDto'];
+export type OccupancyReport = S['OccupancyReportDto'];
+export type OnboardingResponse = S['OnboardingResponseDto'];
+export type OverviewResponse = S['OverviewResponseDto'];
+export type OwnerContact = S['OwnerContactDto'];
+export type PaymentResult = S['PaymentResultDto'];
+export type PhotoList = S['PhotoListDto'];
+export type PhotoResponse = S['PhotoResponseDto'];
+export type PlanChange = S['PlanChangeDto'];
+export type PlansResponse = S['PlansResponseDto'];
+export type PresignImport = S['PresignImportDto'];
+export type PresignUpload = S['PresignUploadDto'];
+export type PresignUploadResponse = S['PresignUploadResponseDto'];
+export type PublicAreaList = S['PublicAreaListDto'];
+export type PublicCityList = S['PublicCityListDto'];
+export type PublicFacilityList = S['PublicFacilityListDto'];
+export type PublicHostel = S['PublicHostelDto'];
+export type PublicLandmarkList = S['PublicLandmarkListDto'];
+export type PutRoomRates = S['PutRoomRatesDto'];
+export type Quote = S['QuoteDto'];
+export type QuoteInput = S['QuoteInputDto'];
+export type ReadAllResult = S['ReadAllResultDto'];
+export type ReceiptResponse = S['ReceiptResponseDto'];
+export type RecordPayment = S['RecordPaymentDto'];
+export type RecordSubscriptionPayment = S['RecordSubscriptionPaymentDto'];
+export type RegisterOwner = S['RegisterOwnerDto'];
+export type RegisterStudent = S['RegisterStudentDto'];
+export type ReorderPhotos = S['ReorderPhotosDto'];
+export type ResetLinkResponse = S['ResetLinkResponseDto'];
+export type ResetPassword = S['ResetPasswordDto'];
+export type ResidentPage = S['ResidentPageDto'];
+export type ResidentResponse = S['ResidentResponseDto'];
+export type RoomList = S['RoomListDto'];
+export type RoomPage = S['RoomPageDto'];
+export type RoomRateList = S['RoomRateListDto'];
+export type RoomRent = S['RoomRentDto'];
+export type RoomResponse = S['RoomResponseDto'];
+export type SeatCostResponse = S['SeatCostResponseDto'];
+export type SeatHistory = S['SeatHistoryDto'];
+export type SeatResponse = S['SeatResponseDto'];
+export type SeatStatusResponse = S['SeatStatusResponseDto'];
+export type SessionResponse = S['SessionResponseDto'];
+export type SetCityRates = S['SetCityRatesDto'];
+export type SetFacilities = S['SetFacilitiesDto'];
+export type SetLocation = S['SetLocationDto'];
+export type SetSeatStatus = S['SetSeatStatusDto'];
+export type StaffCreated = S['StaffCreatedDto'];
+export type StaffPage = S['StaffPageDto'];
+export type StaffPasswordReset = S['StaffPasswordResetDto'];
+export type StaffResponse = S['StaffResponseDto'];
+export type SubscriptionInvoice = S['SubscriptionInvoiceDto'];
+export type SubscriptionInvoicePage = S['SubscriptionInvoicePageDto'];
+export type SubscriptionPaymentResult = S['SubscriptionPaymentResultDto'];
+export type SubscriptionView = S['SubscriptionViewDto'];
+export type SupportSession = S['SupportSessionDto'];
+export type TransferResident = S['TransferResidentDto'];
+export type UpdateAdminSubscription = S['UpdateAdminSubscriptionDto'];
+export type UpdateAdminUser = S['UpdateAdminUserDto'];
+export type UpdateArea = S['UpdateAreaDto'];
+export type UpdateCity = S['UpdateCityDto'];
+export type UpdateFacility = S['UpdateFacilityDto'];
+export type UpdateHostel = S['UpdateHostelDto'];
+export type UpdateInvoice = S['UpdateInvoiceDto'];
+export type UpdateLandmark = S['UpdateLandmarkDto'];
+export type UpdatePackage = S['UpdatePackageDto'];
+export type UpdatePlan = S['UpdatePlanDto'];
+export type UpdateResident = S['UpdateResidentDto'];
+export type UpdateRoom = S['UpdateRoomDto'];
+export type UpdateSeat = S['UpdateSeatDto'];
+export type UpdateStaff = S['UpdateStaffDto'];
+export type VoidPayment = S['VoidPaymentDto'];
+
+// Enums and nested shapes derived from the spec.
+export type ErrorCode = S['ApiErrorDto']['code'];
+export type UserRole = S['MeResponseDto']['user']['role'];
+export type MyHostel = S['MeResponseDto']['hostels'][number];
+export type Permission = MyHostel['permissions'][number];
+export type HostelStatus = MyHostel['status'];
+export type SubscriptionSummary = MyHostel['subscription'];
+export type SubscriptionStatus = NonNullable<SubscriptionSummary>['status'];
+export type User = S['MeResponseDto']['user'];
+export type Notification = S['NotificationPageDto']['data'][number];
+export type KpiRange = S['KpisDto']['range'];
+
+/** Every cursor-paginated list: `{ data, nextCursor }`. */
+export type CursorPage<T> = { data: T[]; nextCursor: string | null };
+
+/** Query parameters of an operation, e.g. `QueryOf<'/api/v1/admin/hostels', 'get'>`. */
+export type QueryOf<P extends keyof paths, M extends keyof paths[P]> = paths[P][M] extends {
+  parameters: { query?: infer Q };
+}
+  ? NonNullable<Q>
+  : never;
