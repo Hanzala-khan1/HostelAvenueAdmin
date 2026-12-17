@@ -76,12 +76,12 @@ for Urdu. Applies to every existing screen; no hotel pages (this app has none).
 | 3.2 | Keyboard pass: menus, dialogs, sheets, seat grid, wizard; focus return; labels | ✅ |
 | 3.3 | Bundle review: first-load JS per route, heavy libraries only via dynamic import | ✅ |
 
-## Phase 4 — PWA & E2E ⬜
+## Phase 4 — PWA & E2E ✅
 
 | # | Task | Status |
 |---|---|---|
-| 4.1 | Web app manifest + icons (install on phone home screen) | ⬜ |
-| 4.2 | Playwright E2E suite (`npm run test:e2e`): login, add resident, payment, checkout, admin approve | ⬜ |
+| 4.1 | Web app manifest + icons (install on phone home screen) | ✅ |
+| 4.2 | Playwright E2E suite (`npm run test:e2e`): login, add resident, payment, checkout, admin approve | ✅ |
 
 ## Phase 5 — Phase-4 API screens ⏸️
 
@@ -108,3 +108,4 @@ Built when the endpoints appear in `/docs-json` (API_GAPS #3).
 | 2026-12-18 | Phase 1 | API_GAPS renumbered (1–11). Admin screens checked (ur/en, 360 px + desktop): no overflow, no console errors. UI flows pass via `scripts/flow-check.mjs` (add room → add resident → payment → receipt → checkout with dues) and `scripts/admin-flow-check.mjs` (submit → approve → support mode → end). No app defects found. lint + typecheck + build pass. |
 | 2026-12-18 | Phase 2 ✅ | Midnight & Champagne tokens (light + dark), Playfair headings (`.title-serif`, Nastaliq in Urdu), navy sidebar with gold active state, navy auth panel. Screens checked ur/en, 360 px + desktop, light + dark (owner + admin): no overflow, no console errors. |
 | 2026-12-18 | Phase 3 ✅ | Contrast: every token pair passes AA (text ≥ 4.5, ring ≥ 3). Fixes: gold focus ring on navy panels (`[data-navy-panel]`); controlled dialogs/sheets now return focus to the opener (`use-return-focus`). `scripts/keyboard-check.mjs` 9/9. Bundle: heavy libs only via dynamic import; route first-load 245–261 kB (103 kB shared). |
+| 2026-12-18 | Phase 4 ✅ | `app/manifest.ts` + navy/gold icon set (`public/icon.svg`, PNGs via `scripts/make-icons.mjs`), default favicon replaced. `npm run test:e2e` (Playwright, real API, one login per role via setup project): 9 passed, 1 skipped (optional pending-hostel approval). lint + typecheck + build pass. |

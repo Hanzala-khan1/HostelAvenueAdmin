@@ -51,6 +51,7 @@ Log in with the super admin created by the API's `npm run db:seed`, or register 
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run format` | Prettier write |
 | `npm run api:types` | Regenerate `src/lib/api/schema.d.ts` from the API's OpenAPI spec (`API_SPEC_URL`, default `http://localhost:4000/docs-json`) |
+| `npm run test:e2e` | Playwright end-to-end tests against the running API + app (`e2e/README.md`) |
 
 ## How it works
 

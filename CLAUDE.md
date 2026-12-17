@@ -87,6 +87,7 @@ npm run api:types  # regenerate src/lib/api/schema.d.ts from http://localhost:40
 npm run lint       # ESLint + Prettier check
 npm run typecheck  # tsc --noEmit
 npm run build
+npm run test:e2e   # Playwright against the running API + app (see e2e/README.md)
 ```
 
 A task is done when lint, typecheck and build pass, the screen was checked in **Urdu RTL and

@@ -3,3 +3,5 @@ node_modules
 package-lock.json
 src/lib/api/schema.d.ts
 *.md
+test-results
+playwright-report
