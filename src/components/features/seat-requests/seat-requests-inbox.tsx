@@ -275,12 +275,12 @@ function RequestCard({
       </p>
 
       {r.message && (
-        <blockquote
-          dir="auto"
-          className="mt-3 rounded-[10px] bg-surface-2 px-3 py-2 text-start text-sm text-fg"
-        >
+        <blockquote className="mt-3 rounded-[10px] bg-surface-2 px-3 py-2 text-sm text-fg">
           <span className="sr-only">{t('message')}: </span>
-          {r.message}
+          {/* The student's own words: their language decides the direction. */}
+          <span dir="auto" className="block text-start">
+            {r.message}
+          </span>
         </blockquote>
       )}
       {r.rejectReason && (
