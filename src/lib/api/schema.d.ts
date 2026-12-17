@@ -181,7 +181,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** The logged-in user (+ student profile for students) */
+        /** The logged-in user (+ student profile and, when linked to a live stay, the hostel they live in) */
         get: operations["MeController_me"];
         put?: never;
         post?: never;
@@ -223,6 +223,24 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My student profile (gender, occupation, university / company) */
+        get: operations["StudentProfileController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Edit occupation, university / company and location (the whole block; left-out fields are cleared). Gender: support only */
+        patch: operations["StudentProfileController_update"];
         trace?: never;
     };
     "/api/v1/admin/users": {
@@ -775,6 +793,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/hostels/{hostelId}/availability/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** "Everything is still correct" — marks the seat data as current again (FR-28, stale listing) */
+        post: operations["AvailabilityController_confirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/hostels/{hostelId}/seats/{seatId}/status": {
         parameters: {
             query?: never;
@@ -786,6 +821,57 @@ export interface paths {
         /** One-tap seat status for a seat without a resident (FR-25) */
         put: operations["AvailabilityController_setStatus"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My notifications, newest first, with the unread count */
+        get: operations["NotificationsController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/notifications/{id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Mark one as read (idempotent) */
+        patch: operations["NotificationsController_markRead"];
+        trace?: never;
+    };
+    "/api/v1/me/notifications/read-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark all as read */
+        post: operations["NotificationsController_markAllRead"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1046,57 +1132,6 @@ export interface paths {
         get: operations["PublicMasterDataController_facilities"];
         put?: never;
         post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/me/notifications": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** My notifications, newest first, with the unread count */
-        get: operations["NotificationsController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/me/notifications/{id}/read": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /** Mark one as read (idempotent) */
-        patch: operations["NotificationsController_markRead"];
-        trace?: never;
-    };
-    "/api/v1/me/notifications/read-all": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Mark all as read */
-        post: operations["NotificationsController_markAllRead"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2016,6 +2051,161 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/student/seat-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My requests, newest first (cursor-paginated) */
+        get: operations["StudentSeatRequestsController_list"];
+        put?: never;
+        /** Request a seat of a listed hostel (owner reviews it) */
+        post: operations["StudentSeatRequestsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/seat-requests/{requestId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel a pending request */
+        post: operations["StudentSeatRequestsController_cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hostels/{hostelId}/seat-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Inbox, newest first (cursor-paginated); marks the listed requests read. Phone only after accept */
+        get: operations["HostelSeatRequestsController_inbox"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hostels/{hostelId}/seat-requests/{requestId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One request (marks it read) */
+        get: operations["HostelSeatRequestsController_get"];
+        put?: never;
+        post?: never;
+        /** Remove a request (soft delete; e.g. the accepted student never came). Not PENDING / CONVERTED */
+        delete: operations["HostelSeatRequestsController_remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hostels/{hostelId}/seat-requests/{requestId}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept a pending request — reveals the student’s phone */
+        post: operations["HostelSeatRequestsController_accept"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hostels/{hostelId}/seat-requests/{requestId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reject a pending or accepted request (optional reason) */
+        post: operations["HostelSeatRequestsController_reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hostels/{hostelId}/seat-requests/{requestId}/convert": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add as resident: the add-resident form for the request’s seat (check-in defaults to the move-in date); other requests for the seat are rejected */
+        post: operations["HostelSeatRequestsController_convert"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Page view / call click / WhatsApp click on a listed hostel — counted once per visitor and day. Send as JSON (`fetch` with `keepalive`) */
+        post: operations["PublicEventsController_record"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hostels/{hostelId}/leads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Page views, contact reveals, call / WhatsApp clicks and seat requests for 7 / 30 / 90 days: totals, by source, by day */
+        get: operations["HostelLeadsController_leads"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/hostels/{hostelId}/staff": {
         parameters: {
             query?: never;
@@ -2214,6 +2404,23 @@ export interface components {
                 universityId: string | null;
                 occupationNote: string | null;
             } | null;
+            /** @description Students linked to a live stay (ACTIVE / NOTICE_GIVEN): the hostel they live in */
+            currentStay: {
+                /** Format: uuid */
+                stayId: string;
+                /** @enum {string} */
+                status: "ACTIVE" | "NOTICE_GIVEN";
+                /** Format: date */
+                checkInDate: string;
+                hostel: {
+                    /** Format: uuid */
+                    id: string;
+                    name: string;
+                    slug: string;
+                };
+                roomNumber: string;
+                seatLabel: string;
+            } | null;
             /** @description Owners: their hostels; staff: hostels they work in; others: empty */
             hostels: {
                 /** Format: uuid */
@@ -2258,6 +2465,32 @@ export interface components {
         };
         DeleteAccountDto: {
             password: string;
+        };
+        StudentProfileResponseDto: {
+            /** @enum {string} */
+            gender: "MALE" | "FEMALE";
+            /** @enum {string} */
+            occupation: "STUDENT" | "JOB" | "OTHER";
+            organizationName: string | null;
+            organizationLocation: string | null;
+            /** Format: uuid */
+            universityId: string | null;
+            occupationNote: string | null;
+        };
+        UpdateStudentProfileDto: {
+            /** @enum {string} */
+            occupation: "STUDENT" | "JOB" | "OTHER";
+            /** @description University / college or company */
+            organizationName?: string;
+            /** @description City / area of it */
+            organizationLocation?: string;
+            /**
+             * Format: uuid
+             * @description When a listed university is picked
+             */
+            universityId?: string;
+            /** @description Required for OTHER */
+            occupationNote?: string;
         };
         AdminUserPageDto: {
             data: {
@@ -2752,7 +2985,7 @@ export interface components {
                 /** @description At least one room of this type has AC */
                 hasAc: boolean;
             }[];
-            /** @description By floor, then room number */
+            /** @description Room-by-room seat view (FR-61): by floor, then room number */
             rooms: {
                 /** Format: uuid */
                 id: string;
@@ -2779,6 +3012,14 @@ export interface components {
                      */
                     availableFrom: string | null;
                     monthlyRent: number;
+                    /** @description Seat photos in display order (FR-19); may be empty */
+                    photos: {
+                        /** @description CDN URL */
+                        url: string;
+                        width: number;
+                        height: number;
+                        caption: string | null;
+                    }[];
                 }[];
             }[];
         };
@@ -2930,6 +3171,11 @@ export interface components {
              * @description "Last updated" (FR-27)
              */
             availabilityUpdatedAt: string | null;
+            /**
+             * @description DATABASE_MODELS §4.7 — STALE / VERY_STALE: show the "Everything is still correct" banner (FR-28)
+             * @enum {string}
+             */
+            freshness: "FRESH" | "STALE" | "VERY_STALE";
             /** @description Seat grid by floor and room number */
             floors: {
                 floor: string;
@@ -2970,6 +3216,15 @@ export interface components {
                 }[];
             };
         };
+        ConfirmAvailabilityResponseDto: {
+            /**
+             * Format: date-time
+             * @description New "last updated" (FR-27)
+             */
+            availabilityUpdatedAt: string;
+            /** @enum {string} */
+            freshness: "FRESH";
+        };
         SetSeatStatusDto: {
             /** @enum {string} */
             status: "AVAILABLE" | "NEXT_MONTH" | "OCCUPIED";
@@ -2989,6 +3244,37 @@ export interface components {
             status: "AVAILABLE" | "NEXT_MONTH" | "OCCUPIED";
             /** Format: date */
             availableFrom: string | null;
+        };
+        NotificationPageDto: {
+            data: {
+                /** Format: uuid */
+                id: string;
+                /** @enum {string} */
+                type: "SEAT_REQUEST_RECEIVED" | "SEAT_REQUEST_ACCEPTED" | "SEAT_REQUEST_REJECTED" | "SEAT_REQUEST_EXPIRED" | "SEAT_REQUEST_CLOSED" | "LISTING_STALE" | "SUBSCRIPTION_BILL" | "SUBSCRIPTION_DUE" | "SUBSCRIPTION_READ_ONLY" | "SUBSCRIPTION_PAID" | "HOSTEL_SUBMITTED" | "HOSTEL_APPROVED" | "HOSTEL_REJECTED" | "HOSTEL_REMOVED" | "HOSTEL_VERIFIED";
+                /** Format: uuid */
+                hostelId: string | null;
+                /** @description Values to render the text from `type` in the viewer's language */
+                data: {
+                    [key: string]: string | number;
+                };
+                /** @description English fallback */
+                title: string;
+                /** @description English fallback */
+                body: string;
+                /** @description Path in the recipient's app: Dashboard app `/h/{hostelId}/…`, `/admin/…`; Public app `/account/…` */
+                link: string | null;
+                /** Format: date-time */
+                readAt: string | null;
+                /** Format: date-time */
+                createdAt: string;
+            }[];
+            /** @description Pass as `cursor` for the next page; null = last */
+            nextCursor: string | null;
+            /** @description For the bell badge */
+            unreadCount: number;
+        };
+        ReadAllResultDto: {
+            updated: number;
         };
         CityPageDto: {
             data: {
@@ -3209,37 +3495,6 @@ export interface components {
                 isFilterable: boolean;
                 sortOrder: number;
             }[];
-        };
-        NotificationPageDto: {
-            data: {
-                /** Format: uuid */
-                id: string;
-                /** @enum {string} */
-                type: "SEAT_REQUEST_RECEIVED" | "SEAT_REQUEST_ACCEPTED" | "SEAT_REQUEST_REJECTED" | "LISTING_STALE" | "SUBSCRIPTION_BILL" | "SUBSCRIPTION_DUE" | "SUBSCRIPTION_READ_ONLY" | "SUBSCRIPTION_PAID" | "HOSTEL_SUBMITTED" | "HOSTEL_APPROVED" | "HOSTEL_REJECTED" | "HOSTEL_REMOVED" | "HOSTEL_VERIFIED";
-                /** Format: uuid */
-                hostelId: string | null;
-                /** @description Values to render the text from `type` in the viewer's language */
-                data: {
-                    [key: string]: string | number;
-                };
-                /** @description English fallback */
-                title: string;
-                /** @description English fallback */
-                body: string;
-                /** @description Web path to open, e.g. `/dashboard/seat-requests` */
-                link: string | null;
-                /** Format: date-time */
-                readAt: string | null;
-                /** Format: date-time */
-                createdAt: string;
-            }[];
-            /** @description Pass as `cursor` for the next page; null = last */
-            nextCursor: string | null;
-            /** @description For the bell badge */
-            unreadCount: number;
-        };
-        ReadAllResultDto: {
-            updated: number;
         };
         SubscriptionViewDto: {
             /** @enum {string} */
@@ -4873,6 +5128,294 @@ export interface components {
              */
             whatsappUrl: string | null;
         };
+        CreateSeatRequestDto: {
+            /**
+             * Format: uuid
+             * @description `rooms[].seats[].id` of the public hostel page
+             */
+            seatId: string;
+            /**
+             * Format: date
+             * @description Today or later, and not before the seat's available-from date (NEXT_MONTH seats)
+             */
+            moveInDate: string;
+            message?: string;
+            /**
+             * @description Where the student came from (FR-70)
+             * @default DIRECT
+             * @enum {string}
+             */
+            source: "FINDER" | "SHARE_LINK" | "MAP" | "DIRECT";
+        };
+        StudentSeatRequestDto: {
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            status: "PENDING" | "ACCEPTED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "CONVERTED";
+            /** @description The hostel removed the request (e.g. you did not come) — show "Closed by hostel" */
+            closedByHostel: boolean;
+            hostel: {
+                /** Format: uuid */
+                id: string;
+                name: string;
+                slug: string;
+            };
+            seat: {
+                /** Format: uuid */
+                id: string;
+                label: string;
+                roomNumber: string;
+            };
+            /** Format: date */
+            moveInDate: string;
+            message: string | null;
+            rejectReason: string | null;
+            /**
+             * Format: date-time
+             * @description PENDING requests expire after this
+             */
+            expiresAt: string;
+            /** Format: date-time */
+            respondedAt: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        StudentSeatRequestPageDto: {
+            data: {
+                /** Format: uuid */
+                id: string;
+                /** @enum {string} */
+                status: "PENDING" | "ACCEPTED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "CONVERTED";
+                /** @description The hostel removed the request (e.g. you did not come) — show "Closed by hostel" */
+                closedByHostel: boolean;
+                hostel: {
+                    /** Format: uuid */
+                    id: string;
+                    name: string;
+                    slug: string;
+                };
+                seat: {
+                    /** Format: uuid */
+                    id: string;
+                    label: string;
+                    roomNumber: string;
+                };
+                /** Format: date */
+                moveInDate: string;
+                message: string | null;
+                rejectReason: string | null;
+                /**
+                 * Format: date-time
+                 * @description PENDING requests expire after this
+                 */
+                expiresAt: string;
+                /** Format: date-time */
+                respondedAt: string | null;
+                /** Format: date-time */
+                createdAt: string;
+            }[];
+            /** @description Pass as `cursor` for the next page; null = last */
+            nextCursor: string | null;
+        };
+        HostelSeatRequestPageDto: {
+            data: {
+                /** Format: uuid */
+                id: string;
+                /** @enum {string} */
+                status: "PENDING" | "ACCEPTED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "CONVERTED";
+                seat: {
+                    /** Format: uuid */
+                    id: string;
+                    label: string;
+                    roomNumber: string;
+                    /** Format: uuid */
+                    roomId: string;
+                };
+                /** Format: date */
+                moveInDate: string;
+                message: string | null;
+                rejectReason: string | null;
+                /**
+                 * Format: date-time
+                 * @description First opened by the hostel; null in the response that opened it = "new"
+                 */
+                readAt: string | null;
+                /** Format: date-time */
+                respondedAt: string | null;
+                /** Format: date-time */
+                expiresAt: string;
+                /** Format: date-time */
+                createdAt: string;
+                student: {
+                    name: string;
+                    /**
+                     * @description null only for an account without a profile
+                     * @enum {string|null}
+                     */
+                    gender: "MALE" | "FEMALE" | null;
+                    /** @enum {string|null} */
+                    occupation: "STUDENT" | "JOB" | "OTHER" | null;
+                    /** @description University / college or company */
+                    organizationName: string | null;
+                    organizationLocation: string | null;
+                    occupationNote: string | null;
+                    /** @description E.164 — only when ACCEPTED or CONVERTED (A17) */
+                    phone: string | null;
+                    /** @description Show "Account deleted" */
+                    accountDeleted: boolean;
+                };
+                /** @description ACCEPTED only: pre-fill of the add-resident form ("Add as resident") */
+                residentPrefill: {
+                    fullName: string;
+                    phone: string;
+                    /** Format: uuid */
+                    seatId: string;
+                    /** Format: date */
+                    checkInDate: string;
+                } | null;
+            }[];
+            /** @description Pass as `cursor` for the next page; null = last */
+            nextCursor: string | null;
+        };
+        HostelSeatRequestDto: {
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            status: "PENDING" | "ACCEPTED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "CONVERTED";
+            seat: {
+                /** Format: uuid */
+                id: string;
+                label: string;
+                roomNumber: string;
+                /** Format: uuid */
+                roomId: string;
+            };
+            /** Format: date */
+            moveInDate: string;
+            message: string | null;
+            rejectReason: string | null;
+            /**
+             * Format: date-time
+             * @description First opened by the hostel; null in the response that opened it = "new"
+             */
+            readAt: string | null;
+            /** Format: date-time */
+            respondedAt: string | null;
+            /** Format: date-time */
+            expiresAt: string;
+            /** Format: date-time */
+            createdAt: string;
+            student: {
+                name: string;
+                /**
+                 * @description null only for an account without a profile
+                 * @enum {string|null}
+                 */
+                gender: "MALE" | "FEMALE" | null;
+                /** @enum {string|null} */
+                occupation: "STUDENT" | "JOB" | "OTHER" | null;
+                /** @description University / college or company */
+                organizationName: string | null;
+                organizationLocation: string | null;
+                occupationNote: string | null;
+                /** @description E.164 — only when ACCEPTED or CONVERTED (A17) */
+                phone: string | null;
+                /** @description Show "Account deleted" */
+                accountDeleted: boolean;
+            };
+            /** @description ACCEPTED only: pre-fill of the add-resident form ("Add as resident") */
+            residentPrefill: {
+                fullName: string;
+                phone: string;
+                /** Format: uuid */
+                seatId: string;
+                /** Format: date */
+                checkInDate: string;
+            } | null;
+        };
+        RejectSeatRequestDto: {
+            reason?: string;
+        };
+        ConvertSeatRequestDto: {
+            fullName: string;
+            fatherName: string;
+            /** @description 12345-1234567-1 or 13 digits; stored encrypted */
+            cnic: string;
+            /** @description Any Pakistani form; stored as E.164 */
+            phone: string;
+            permanentAddress: string;
+            emergencyContactName: string;
+            emergencyContactPhone: string;
+            emergencyContactRelation?: string;
+            /**
+             * Format: date
+             * @description Default: the request's move-in date
+             */
+            checkInDate?: string;
+            /** Format: date */
+            expectedCheckoutDate?: string;
+            /** @description Default: the seat's rent — editable per resident */
+            monthlyRent?: number;
+            /** @description Agreed deposit; default: the seat's */
+            securityDepositAmount?: number;
+            /** @description Deposit received now (dated today); at most the agreed deposit */
+            depositCollected?: {
+                amount: number;
+                /** @enum {string} */
+                method: "CASH" | "EASYPAISA" | "JAZZCASH" | "BANK_TRANSFER";
+            };
+            /** @description The resident agreed to share their data (FR-95) — must be true */
+            consentConfirmed: boolean;
+        };
+        PublicEventDto: {
+            /**
+             * Format: uuid
+             * @description `id` of the public hostel page
+             */
+            hostelId: string;
+            /** @enum {string} */
+            type: "PAGE_VIEW" | "CALL_CLICK" | "WHATSAPP_CLICK";
+            /**
+             * @default DIRECT
+             * @enum {string}
+             */
+            source: "FINDER" | "SHARE_LINK" | "MAP" | "DIRECT";
+        };
+        LeadsDto: {
+            /** @enum {string} */
+            range: "7d" | "30d" | "90d";
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            totals: {
+                pageViews: number;
+                contactReveals: number;
+                callClicks: number;
+                whatsappClicks: number;
+                seatRequests: number;
+            };
+            /** @description Every source, also with zero counts */
+            bySource: {
+                pageViews: number;
+                contactReveals: number;
+                callClicks: number;
+                whatsappClicks: number;
+                seatRequests: number;
+                /** @enum {string} */
+                source: "FINDER" | "SHARE_LINK" | "MAP" | "DIRECT";
+            }[];
+            /** @description One entry per day of the range, oldest first (zeros included) — for the chart */
+            byDay: {
+                pageViews: number;
+                contactReveals: number;
+                callClicks: number;
+                whatsappClicks: number;
+                seatRequests: number;
+                /** Format: date */
+                date: string;
+            }[];
+        };
         StaffPageDto: {
             data: {
                 /**
@@ -5508,6 +6051,111 @@ export interface operations {
             };
             /** @description STUDENT_HAS_ACTIVE_STAY */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+        };
+    };
+    StudentProfileController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentProfileResponseDto"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description FORBIDDEN — not a student */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description NOT_FOUND — no profile */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+        };
+    };
+    StudentProfileController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateStudentProfileDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentProfileResponseDto"];
+                };
+            };
+            /** @description VALIDATION_ERROR — name + location required for STUDENT / JOB, note for OTHER; unknown universityId; gender not accepted */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description FORBIDDEN — not a student */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description NOT_FOUND — no profile */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7190,6 +7838,43 @@ export interface operations {
             };
         };
     };
+    AvailabilityController_confirm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConfirmAvailabilityResponseDto"];
+                };
+            };
+            /** @description FORBIDDEN (needs SEAT_STATUS_WRITE) · SUBSCRIPTION_READ_ONLY */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+        };
+    };
     AvailabilityController_setStatus: {
         parameters: {
             query?: never;
@@ -7247,6 +7932,79 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+        };
+    };
+    NotificationsController_list: {
+        parameters: {
+            query?: {
+                /** @description `nextCursor` of the previous page */
+                cursor?: string;
+                /** @description Page size, 1–100 (default 20) */
+                limit?: number;
+                /** @description `1` = unread only */
+                unread?: "0" | "1" | "true" | "false";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationPageDto"];
+                };
+            };
+        };
+    };
+    NotificationsController_markRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description NOT_FOUND — not yours or missing */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+        };
+    };
+    NotificationsController_markAllRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadAllResultDto"];
                 };
             };
         };
@@ -7993,79 +8751,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PublicFacilityListDto"];
-                };
-            };
-        };
-    };
-    NotificationsController_list: {
-        parameters: {
-            query?: {
-                /** @description `nextCursor` of the previous page */
-                cursor?: string;
-                /** @description Page size, 1–100 (default 20) */
-                limit?: number;
-                /** @description `1` = unread only */
-                unread?: "0" | "1" | "true" | "false";
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["NotificationPageDto"];
-                };
-            };
-        };
-    };
-    NotificationsController_markRead: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description NOT_FOUND — not yours or missing */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiErrorDto"];
-                };
-            };
-        };
-    };
-    NotificationsController_markAllRead: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReadAllResultDto"];
                 };
             };
         };
@@ -11118,6 +11803,570 @@ export interface operations {
             };
             /** @description TOO_MANY_REQUESTS — daily limit of different hostels `{ max }`, or burst limit */
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+        };
+    };
+    StudentSeatRequestsController_list: {
+        parameters: {
+            query?: {
+                /** @description `nextCursor` of the previous page */
+                cursor?: string;
+                /** @description Page size, 1–100 (default 20) */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentSeatRequestPageDto"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description FORBIDDEN — not a student */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+        };
+    };
+    StudentSeatRequestsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSeatRequestDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentSeatRequestDto"];
+                };
+            };
+            /** @description VALIDATION_ERROR · INVALID_DATE (move-in date in the past) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description FORBIDDEN — not a student */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description NOT_FOUND — seat or hostel not listed */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description SEAT_NOT_AVAILABLE `{ availableFrom }` · GENDER_MISMATCH · REQUEST_LIMIT `{ max }` · REQUEST_EXISTS */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description TOO_MANY_REQUESTS (burst) */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+        };
+    };
+    StudentSeatRequestsController_cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                requestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentSeatRequestDto"];
+                };
+            };
+            /** @description UNAUTHENTICATED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description FORBIDDEN — not a student */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description NOT_FOUND — request (or hostel) not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description CONFLICT `{ status }` — not possible in the request’s current status */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+        };
+    };
+    HostelSeatRequestsController_inbox: {
+        parameters: {
+            query?: {
+                /** @description `nextCursor` of the previous page */
+                cursor?: string;
+                /** @description Page size, 1–100 (default 20) */
+                limit?: number;
+                /** @description Filter; default all (newest first) */
+                status?: "PENDING" | "ACCEPTED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "CONVERTED";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostelSeatRequestPageDto"];
+                };
+            };
+            /** @description FORBIDDEN (needs SEAT_REQUESTS_READ) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description NOT_FOUND — request (or hostel) not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+        };
+    };
+    HostelSeatRequestsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                requestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostelSeatRequestDto"];
+                };
+            };
+            /** @description FORBIDDEN (needs SEAT_REQUESTS_READ) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description NOT_FOUND — request (or hostel) not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+        };
+    };
+    HostelSeatRequestsController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                requestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description FORBIDDEN (needs SEAT_REQUESTS_WRITE) · SUBSCRIPTION_READ_ONLY */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description NOT_FOUND — request (or hostel) not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description CONFLICT `{ status }` — not possible in the request’s current status */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+        };
+    };
+    HostelSeatRequestsController_accept: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                requestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostelSeatRequestDto"];
+                };
+            };
+            /** @description FORBIDDEN (needs SEAT_REQUESTS_WRITE) · SUBSCRIPTION_READ_ONLY */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description NOT_FOUND — request (or hostel) not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description CONFLICT `{ status }` — not possible in the request’s current status */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+        };
+    };
+    HostelSeatRequestsController_reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                requestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RejectSeatRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostelSeatRequestDto"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description FORBIDDEN (needs SEAT_REQUESTS_WRITE) · SUBSCRIPTION_READ_ONLY */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description NOT_FOUND — request (or hostel) not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description CONFLICT `{ status }` — not possible in the request’s current status */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+        };
+    };
+    HostelSeatRequestsController_convert: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                requestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConvertSeatRequestDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResidentResponseDto"];
+                };
+            };
+            /** @description VALIDATION_ERROR · CONSENT_REQUIRED · INVALID_DATE */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description FORBIDDEN (needs SEAT_REQUESTS_WRITE + RESIDENTS_WRITE) · SUBSCRIPTION_READ_ONLY */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description NOT_FOUND — request (or hostel) not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description CONFLICT `{ status }` (not ACCEPTED) · SEAT_OCCUPIED · STUDENT_HAS_ACTIVE_STAY · CNIC_ALREADY_ACTIVE */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+        };
+    };
+    PublicEventsController_record: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublicEventDto"];
+            };
+        };
+        responses: {
+            /** @description Recorded (or already counted today) */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description VALIDATION_ERROR */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description NOT_FOUND — hostel not listed */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description TOO_MANY_REQUESTS */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+        };
+    };
+    HostelLeadsController_leads: {
+        parameters: {
+            query?: {
+                /** @description Days ending today (business time zone) */
+                range?: "7d" | "30d" | "90d";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeadsDto"];
+                };
+            };
+            /** @description VALIDATION_ERROR — range */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+            /** @description NOT_FOUND — hostel */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

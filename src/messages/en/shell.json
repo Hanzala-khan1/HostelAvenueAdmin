@@ -16,7 +16,9 @@
     "HOSTEL_APPROVED": "Your hostel is approved",
     "HOSTEL_REJECTED": "Hostel approval rejected",
     "HOSTEL_REMOVED": "Hostel listing removed",
-    "HOSTEL_VERIFIED": "Hostel verified"
+    "HOSTEL_VERIFIED": "Hostel verified",
+    "SEAT_REQUEST_EXPIRED": "Seat request expired",
+    "SEAT_REQUEST_CLOSED": "Seat request closed by hostel"
   },
   "userMenu": "Account menu",
   "changePassword": "Change password",

@@ -96,7 +96,13 @@
     "viewAll": "View all rooms",
     "roomsTruncated": "Only the first rooms are shown here.",
     "shareTitle": "Share your hostel",
-    "shareHint": "Post this link on WhatsApp or Facebook — students see live seat availability."
+    "shareHint": "Post this link on WhatsApp or Facebook — students see live seat availability.",
+    "staleTitle": "Is your seat list still correct?",
+    "staleBody": "Seats were last updated {time}. Students trust listings that are kept current.",
+    "veryStaleBody": "Seats were last updated {time}. Students now see “Confirm availability with owner” on your page.",
+    "staleNever": "Seats have not been updated yet.",
+    "staleConfirm": "Everything is still correct",
+    "staleConfirmed": "Thanks — your listing shows as up to date."
   },
   "profile": {
     "title": "Hostel profile",

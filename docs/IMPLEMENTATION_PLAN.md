@@ -83,15 +83,16 @@ for Urdu. Applies to every existing screen; no hotel pages (this app has none).
 | 4.1 | Web app manifest + icons (install on phone home screen) | ✅ |
 | 4.2 | Playwright E2E suite (`npm run test:e2e`): login, add resident, payment, checkout, admin approve | ✅ |
 
-## Phase 5 — Phase-4 API screens ⏸️
+## Phase 5 — Phase-4 API screens 🔄
 
-Built when the endpoints appear in `/docs-json` (API_GAPS #3).
+Built when the endpoints appear in `/docs-json` (API_GAPS #3). 2026-12-18: seat requests, leads and
+availability confirm are now in the API; 5.4–5.6 still wait.
 
 | # | Task | FR | Status |
 |---|---|---|---|
-| 5.1 | Seat-request inbox (accept / reject / delete / add as resident) | FR-101 | ⏸️ |
-| 5.2 | Leads page | FR-70 | ⏸️ |
-| 5.3 | Stale-listing confirm | FR-28 | ⏸️ |
+| 5.1 | Seat-request inbox (accept / reject / delete / add as resident) | FR-101 | 🔄 |
+| 5.2 | Leads page | FR-70 | ⬜ |
+| 5.3 | Stale-listing confirm | FR-28 | ⬜ |
 | 5.4 | Landmark override | FR-13 | ⏸️ |
 | 5.5 | Verification upload + admin queue | FR-77 | ⏸️ |
 | 5.6 | Expenses + profit | FR-45, FR-54 | ⏸️ |

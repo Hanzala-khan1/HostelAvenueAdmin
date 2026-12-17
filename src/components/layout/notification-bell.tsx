@@ -20,11 +20,18 @@ import { formatRelative } from '@/lib/format';
 import { cn } from '@/lib/utils/cn';
 
 /**
- * The API's links are `/dashboard/<page>` without the hostel (see API_GAPS.md #4); dashboard
- * routes are `/hostels/:hostelId/<page>`. Other links (`/admin/...`) are used as they are.
+ * API links → dashboard routes (`/hostels/:hostelId/<page>`):
+ * - `/h/:hostelId/<page>` (newer notifications; `overview` is the hostel home),
+ * - `/dashboard/<page>` without the hostel (older ones, API_GAPS.md #4) → the notification's hostel.
+ * Other links (`/admin/...`) are used as they are.
  */
 function appPath(n: Notification): string | null {
   if (!n.link) return null;
+  const short = /^\/h\/([^/]+)(\/.*)?$/.exec(n.link);
+  if (short) {
+    const rest = short[2] === '/overview' ? '' : (short[2] ?? '');
+    return `/hostels/${short[1]}${rest}`;
+  }
   if (n.link.startsWith('/dashboard')) {
     if (!n.hostelId) return '/';
     const rest = n.link.slice('/dashboard'.length);

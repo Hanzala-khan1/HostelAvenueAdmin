@@ -26,6 +26,7 @@ import { StatTile } from '@/components/ui/stat-tile';
 import { toast } from '@/components/ui/toaster';
 import { useHostel } from '@/hooks/use-hostel';
 import { useOverview, useSetSeatStatus } from '@/hooks/use-rooms';
+import { useConfirmAvailability } from '@/hooks/use-seat-requests';
 import { Link } from '@/i18n/navigation';
 import { formatDate, formatNumber, formatRelative } from '@/lib/format';
 
@@ -40,6 +41,7 @@ export function HostelOverview() {
   const { hostelId, hostel, name, can } = useHostel();
   const overview = useOverview(hostelId);
   const setStatus = useSetSeatStatus(hostelId);
+  const confirm = useConfirmAvailability(hostelId);
   const [selected, setSelected] = useState<{ seat: SheetSeat; room: string } | null>(null);
   const base = `/hostels/${hostelId}`;
 
@@ -74,6 +76,30 @@ export function HostelOverview() {
       {header}
 
       <OnboardingChecklist />
+
+      {o && o.freshness !== 'FRESH' && can('SEAT_STATUS_WRITE') && (
+        <Alert
+          tone="warning"
+          title={t('staleTitle')}
+          action={
+            <Button
+              size="sm"
+              loading={confirm.isPending}
+              onClick={() =>
+                confirm.mutate(undefined, { onSuccess: () => toast.success(t('staleConfirmed')) })
+              }
+            >
+              <CheckCircle2 /> {t('staleConfirm')}
+            </Button>
+          }
+        >
+          {o.availabilityUpdatedAt
+            ? t(o.freshness === 'VERY_STALE' ? 'veryStaleBody' : 'staleBody', {
+                time: formatRelative(o.availabilityUpdatedAt, locale),
+              })
+            : t('staleNever')}
+        </Alert>
+      )}
 
       <section aria-label={t('countsLabel')} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {counts ? (

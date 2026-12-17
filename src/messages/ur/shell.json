@@ -16,7 +16,9 @@
     "HOSTEL_APPROVED": "آپ کا ہاسٹل منظور ہو گیا",
     "HOSTEL_REJECTED": "ہاسٹل کی منظوری مسترد",
     "HOSTEL_REMOVED": "ہاسٹل لسٹنگ ہٹا دی گئی",
-    "HOSTEL_VERIFIED": "ہاسٹل کی تصدیق ہو گئی"
+    "HOSTEL_VERIFIED": "ہاسٹل کی تصدیق ہو گئی",
+    "SEAT_REQUEST_EXPIRED": "سیٹ کی درخواست کی مدت ختم",
+    "SEAT_REQUEST_CLOSED": "ہاسٹل نے سیٹ کی درخواست بند کر دی"
   },
   "userMenu": "اکاؤنٹ مینو",
   "changePassword": "پاس ورڈ تبدیل کریں",
