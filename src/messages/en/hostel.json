@@ -10,6 +10,7 @@
     "selectCity": "Select city",
     "selectArea": "Select area",
     "selectCityFirst": "Select a city first",
+    "noAreas": "No areas added for this city yet",
     "address": "Full address",
     "contactPhone": "Contact phone",
     "contactPhoneHint": "Shown only to logged-in students",

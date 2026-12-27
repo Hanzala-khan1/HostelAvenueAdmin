@@ -165,7 +165,7 @@ export function AddHostelDialog({
           </Field>
           <Field label={t('area')} error={fieldError(errors.areaId)} required>
             <Select {...form.register('areaId')} disabled={!cityId}>
-              <option value="">{t('pickArea')}</option>
+              <option value="">{areas.data?.length === 0 ? t('noAreas') : t('pickArea')}</option>
               {areas.data?.map((a) => (
                 <option key={a.id} value={a.id}>
                   {localName(a, locale)}

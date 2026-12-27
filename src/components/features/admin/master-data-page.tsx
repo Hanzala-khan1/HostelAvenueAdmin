@@ -19,8 +19,8 @@ import { toast } from '@/components/ui/toaster';
 import {
   useMasterDataList,
   useSaveMasterData,
-  type City,
   type MasterDataKind,
+  usePublicCities,
 } from '@/hooks/use-admin';
 import type { Schema } from '@/lib/api/types';
 
@@ -51,9 +51,17 @@ export function MasterDataPage() {
   const cityId = url.get('cityId');
   const byCity = BY_CITY.includes(kind);
 
-  // All cities (incl. inactive) for names and pickers; master data is small.
+  // The table pages through every city. Names and pickers need more than the loaded page, so they
+  // use the full list of active cities plus the inactive ones loaded so far.
   const citiesList = useMasterDataList<Schema<'CityPageDto'>>('cities');
-  const cities: City[] = citiesList.rows;
+  const activeCities = usePublicCities();
+  const cities = useMemo(() => {
+    const active = activeCities.data ?? [];
+    const known = new Set(active.map((c) => c.id));
+    return [...active, ...citiesList.rows.filter((c) => !known.has(c.id))].sort((a, b) =>
+      localName(a, locale).localeCompare(localName(b, locale), locale),
+    );
+  }, [activeCities.data, citiesList.rows, locale]);
   const cityName = useMemo(() => {
     const m = new Map(cities.map((c) => [c.id, localName(c, locale)]));
     return (id?: string) => (id ? (m.get(id) ?? '—') : '—');

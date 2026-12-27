@@ -316,6 +316,7 @@
     "city": "City",
     "area": "Area / sector",
     "pickCity": "Choose a city",
+    "noAreas": "No areas added for this city yet",
     "pickArea": "Choose an area",
     "address": "Address",
     "contactPhone": "Contact phone",

@@ -146,7 +146,7 @@ export function MasterDataForm({
 }: {
   kind: MasterDataKind;
   item: (Record<string, unknown> & { id: string }) | null | undefined;
-  cities: City[];
+  cities: Pick<City, 'id' | 'nameEn' | 'nameUr'>[];
   defaultCityId: string;
   onClose: () => void;
 }) {
